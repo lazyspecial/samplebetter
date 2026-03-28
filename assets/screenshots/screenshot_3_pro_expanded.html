@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SampleBetter — Screenshot 3: Pro Tier Expanded</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0A0A0A;
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    background: #0A0A0A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 72px;
+    overflow: hidden;
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,177,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,177,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,177,0.06) 0%, transparent 65%);
+    pointer-events: none;
+    right: 180px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Left copy */
+  .copy {
+    position: relative;
+    z-index: 2;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #00D4B1;
+  }
+  .pro-star {
+    font-size: 10px;
+    color: #00D4B1;
+  }
+
+  .headline {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+  .headline .accent { color: #00D4B1; }
+
+  .sub {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.65;
+  }
+
+  .pro-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .pro-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .pf-icon {
+    width: 28px;
+    height: 28px;
+    background: rgba(0,212,177,0.1);
+    border: 1px solid rgba(0,212,177,0.2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    color: #00D4B1;
+  }
+  .pf-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pf-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #DDD;
+  }
+  .pf-desc {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.4;
+  }
+
+  /* App window */
+  .app-win {
+    position: relative;
+    z-index: 2;
+    width: 310px;
+    background: #111111;
+    border: 1px solid rgba(0,212,177,0.15);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(0,212,177,0.06),
+      0 32px 80px rgba(0,0,0,0.85),
+      0 0 50px rgba(0,212,177,0.06);
+  }
+
+  .titlebar {
+    background: #161616;
+    border-bottom: 1px solid #1E1E1E;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tb-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #E0E0E0;
+  }
+  .tier-pill {
+    background: rgba(0,212,177,0.1);
+    border: 1px solid rgba(0,212,177,0.25);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #00D4B1;
+  }
+  .tb-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: #1C1C1C;
+    border: 1px solid #252525;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #444;
+  }
+
+  /* Pro banner */
+  .pro-banner {
+    background: rgba(0,212,177,0.06);
+    border-bottom: 1px solid rgba(0,212,177,0.12);
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .pro-banner span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #00D4B1;
+  }
+
+  .win-body {
+    padding: 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .card {
+    background: #161616;
+    border: 1px solid rgba(0,212,177,0.14);
+    border-radius: 8px;
+    padding: 13px 13px 11px;
+    box-shadow: inset 0 0 20px rgba(0,212,177,0.03);
+  }
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #3A3A3A;
+    margin-bottom: 5px;
+  }
+  .card-val {
+    font-size: 38px;
+    font-weight: 700;
+    color: #00D4B1;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0,212,177,0.4);
+  }
+  .card-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #3A3A3A;
+    margin-top: 4px;
+  }
+
+  .halftempo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .ht-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #333;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ht-btn {
+    background: rgba(0,212,177,0.12);
+    border: 1px solid rgba(0,212,177,0.3);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #00D4B1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .waveform {
+    background: #141414;
+    border: 1px solid #1E1E1E;
+    border-radius: 7px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .wbar { border-radius: 2px; flex-shrink: 0; }
+
+  .vu-meter {
+    background: #141414;
+    border: 1px solid #1E1E1E;
+    border-radius: 6px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .vu-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00A88A 0%, #00D4B1 60%, #80FFE8 100%);
+    border-radius: 6px;
+  }
+
+  .detect-btn {
+    background: #1C1C1C;
+    border: 1px solid rgba(0,212,177,0.2);
+    border-radius: 8px;
+    padding: 13px;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #00D4B1;
+  }
+
+  /* Pro section */
+  .pro-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #1A1A1A;
+  }
+
+  .pro-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .pro-btn {
+    background: #161616;
+    border: 1px solid #222;
+    border-radius: 7px;
+    padding: 9px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .pro-btn-icon {
+    font-size: 14px;
+    line-height: 1;
+    color: #555;
+  }
+  .pro-btn-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    color: #444;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Mini-bar preview */
+  .minibar-preview {
+    background: rgba(0,212,177,0.04);
+    border: 1px solid rgba(0,212,177,0.1);
+    border-radius: 7px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mb-glow {
+    width: 28px;
+    height: 6px;
+    border-radius: 3px;
+    background: #00D4B1;
+    box-shadow: 0 0 8px rgba(0,212,177,0.6), 0 0 16px rgba(0,212,177,0.3);
+    flex-shrink: 0;
+  }
+  .mb-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mb-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    color: #00D4B1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .mb-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    color: #3A3A3A;
+    letter-spacing: 0.06em;
+  }
+  .mb-vals {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+  }
+  .mb-val {
+    text-align: center;
+  }
+  .mb-val-n {
+    font-size: 13px;
+    font-weight: 700;
+    color: #00D4B1;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 10px rgba(0,212,177,0.4);
+  }
+  .mb-val-l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6px;
+    color: #3A3A3A;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  .session-row {
+    background: #141414;
+    border: 1px solid #1A1A1A;
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .session-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #444;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .session-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #00D4B1;
+  }
+
+  .status-bar {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #333;
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+  .status-bar .live {
+    color: #00D4B1;
+    text-shadow: 0 0 8px rgba(0,212,177,0.5);
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <!-- Left copy -->
+  <div class="copy">
+    <div class="eyebrow"><span class="pro-star">✦</span> Pro unlocked</div>
+    <div class="headline">
+      Record, overlay,<br>and <span class="accent">go deeper.</span>
+    </div>
+    <div class="sub">
+      Pro gives you the full toolkit:<br>
+      recording, session saves, and a<br>
+      persistent mini-bar while you work.
+    </div>
+    <div class="pro-features">
+      <div class="pro-feature">
+        <div class="pf-icon">∞</div>
+        <div class="pf-text">
+          <div class="pf-title">Unlimited detections</div>
+          <div class="pf-desc">No cooldowns, no daily caps.</div>
+        </div>
+      </div>
+      <div class="pro-feature">
+        <div class="pf-icon">⏺</div>
+        <div class="pf-text">
+          <div class="pf-title">Audio recording</div>
+          <div class="pf-desc">Capture clips, trim, and export.</div>
+        </div>
+      </div>
+      <div class="pro-feature">
+        <div class="pf-icon">▬</div>
+        <div class="pf-text">
+          <div class="pf-title">Mini-bar overlay</div>
+          <div class="pf-desc">Stays on top of your DAW.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App window: Pro expanded -->
+  <div class="app-win">
+    <div class="titlebar">
+      <div class="tb-left">
+        <span class="wordmark">SampleBetter</span>
+        <span class="tier-pill">✦ PRO</span>
+      </div>
+      <div class="tb-controls">
+        <div class="ctrl-btn">—</div>
+        <div class="ctrl-btn">✕</div>
+      </div>
+    </div>
+
+    <div class="pro-banner">
+      <span>✦ &nbsp;Pro unlocked · unlimited detections</span>
+    </div>
+
+    <div class="win-body">
+      <div class="cards">
+        <div class="card">
+          <div class="card-label">Key</div>
+          <div class="card-val">A</div>
+          <div class="card-sub">major</div>
+        </div>
+        <div class="card">
+          <div class="card-label">BPM</div>
+          <div class="card-val">128</div>
+          <div class="card-sub">beats/min</div>
+        </div>
+      </div>
+
+      <div class="halftempo">
+        <span class="ht-label">÷2</span>
+        <span class="ht-btn">64 BPM</span>
+      </div>
+
+      <div class="waveform" id="waveform"></div>
+      <div class="vu-meter"><div class="vu-fill" style="width:74%"></div></div>
+
+      <div class="detect-btn">STOP DETECTING</div>
+
+      <!-- Pro section -->
+      <div class="pro-section">
+        <div class="pro-actions">
+          <div class="pro-btn">
+            <div class="pro-btn-icon" style="color:#FF6B6B">⏺</div>
+            <div class="pro-btn-label">Record</div>
+          </div>
+          <div class="pro-btn">
+            <div class="pro-btn-icon" style="color:#00D4B1">▬</div>
+            <div class="pro-btn-label">Mini-bar</div>
+          </div>
+          <div class="pro-btn">
+            <div class="pro-btn-icon">↓</div>
+            <div class="pro-btn-label">Save</div>
+          </div>
+        </div>
+
+        <!-- Mini-bar preview -->
+        <div class="minibar-preview">
+          <div class="mb-glow"></div>
+          <div class="mb-info">
+            <div class="mb-title">Mini-bar active</div>
+            <div class="mb-sub">Stays on top while you work</div>
+          </div>
+          <div class="mb-vals">
+            <div class="mb-val">
+              <div class="mb-val-n">A</div>
+              <div class="mb-val-l">KEY</div>
+            </div>
+            <div class="mb-val">
+              <div class="mb-val-n">128</div>
+              <div class="mb-val-l">BPM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="session-row">
+          <span class="session-label">Session</span>
+          <span class="session-val">8 detections · unsaved</span>
+        </div>
+      </div>
+
+      <div class="status-bar"><span class="live">●</span> LIVE &nbsp;·&nbsp; Unlimited detections</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function makeWave(id, seed, active) {
+  const el = document.getElementById(id);
+  const n = 38;
+  const w = 282;
+  const gap = 2;
+  const bw = (w - (n-1)*gap) / n;
+  const heights = [];
+  let v = seed;
+  for (let i = 0; i < n; i++) {
+    v = (v * 1664525 + 1013904223) & 0xffffffff;
+    heights.push(8 + Math.abs(v % 32));
+  }
+  const mid = (n-1)/2;
+  el.innerHTML = heights.map((h, i) => {
+    const dist = Math.abs(i - mid) / mid;
+    const opacity = (0.4 + (h/40)*0.6) * (1 - dist*0.45);
+    return `<div class="wbar" style="width:${bw.toFixed(1)}px;height:${h}px;background:#00D4B1;opacity:${opacity.toFixed(2)}"></div>`;
+  }).join('');
+}
+makeWave('waveform', 133, true);
+</script>
+</body>
+</html>

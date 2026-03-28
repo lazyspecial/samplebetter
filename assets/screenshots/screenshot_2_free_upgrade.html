@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SampleBetter — Screenshot 2: Free Tier / Upgrade Prompt</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0A0A0A;
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    background: #0A0A0A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    overflow: hidden;
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,177,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,177,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,177,0.05) 0%, transparent 65%);
+    pointer-events: none;
+    right: 240px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Left copy */
+  .copy {
+    position: relative;
+    z-index: 2;
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  .headline {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+  .headline .accent { color: #00D4B1; }
+
+  .sub {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.65;
+  }
+
+  .tier-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 18px;
+    background: #111;
+    border: 1px solid #1E1E1E;
+    border-radius: 10px;
+  }
+
+  .tier-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .t-badge {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    min-width: 44px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .t-badge.free {
+    background: #181818;
+    color: #666;
+    border: 1px solid #252525;
+  }
+  .t-badge.pro {
+    background: rgba(0,212,177,0.1);
+    color: #00D4B1;
+    border: 1px solid rgba(0,212,177,0.25);
+  }
+  .t-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+  }
+  .t-desc strong { color: #CCC; font-weight: 500; }
+
+  /* App window */
+  .app-win {
+    position: relative;
+    z-index: 2;
+    width: 310px;
+    background: #111111;
+    border: 1px solid #222222;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.04),
+      0 32px 80px rgba(0,0,0,0.85);
+  }
+
+  .titlebar {
+    background: #161616;
+    border-bottom: 1px solid #1E1E1E;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tb-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #E0E0E0;
+  }
+  .tier-pill {
+    background: #1A1A1A;
+    border: 1px solid #252525;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #FF6B6B;
+  }
+  .tb-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: #1C1C1C;
+    border: 1px solid #252525;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #444;
+  }
+
+  .win-body {
+    padding: 14px 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .card {
+    background: #161616;
+    border: 1px solid #1E1E1E;
+    border-radius: 8px;
+    padding: 13px 13px 11px;
+  }
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #3A3A3A;
+    margin-bottom: 5px;
+  }
+  .card-val {
+    font-size: 38px;
+    font-weight: 700;
+    color: #3A3A3A;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .card-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #2A2A2A;
+    margin-top: 4px;
+  }
+
+  .waveform {
+    background: #141414;
+    border: 1px solid #1A1A1A;
+    border-radius: 7px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .wbar {
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .detect-btn {
+    background: #161616;
+    border: 1px solid #222;
+    border-radius: 8px;
+    padding: 13px;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #3A3A3A;
+  }
+
+  /* Upgrade prompt overlay */
+  .upgrade-panel {
+    margin: 0 -14px;
+    background: #0E0E0E;
+    border-top: 1px solid #1A1A1A;
+    padding: 16px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .upgrade-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .upgrade-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+  .upgrade-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #555;
+    letter-spacing: 0.06em;
+  }
+  .upgrade-sub .warn { color: #FF8C66; }
+
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #777;
+  }
+  .feature-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #00D4B1;
+    flex-shrink: 0;
+  }
+
+  .upgrade-cta {
+    background: #00D4B1;
+    color: #0A0A0A;
+    border-radius: 7px;
+    padding: 11px;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .upgrade-price {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #3A3A3A;
+    letter-spacing: 0.06em;
+  }
+  .upgrade-price .price { color: #00D4B1; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <!-- Left copy -->
+  <div class="copy">
+    <div class="eyebrow">Free tier · limit reached</div>
+    <div class="headline">
+      Try free,<br>go <span class="accent">unlimited</span><br>when ready.
+    </div>
+    <div class="sub">
+      15 free detections with no sign-up.<br>
+      Upgrade once to unlock recording,<br>mini-bar mode, and unlimited use.
+    </div>
+    <div class="tier-compare">
+      <div class="tier-row">
+        <span class="t-badge free">Free</span>
+        <span class="t-desc"><strong>15 detections</strong> · no signup required</span>
+      </div>
+      <div class="tier-row">
+        <span class="t-badge pro">Pro</span>
+        <span class="t-desc"><strong>$29.99 once</strong> · unlimited · recording · mini-bar overlay · save sessions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- App window -->
+  <div class="app-win">
+    <div class="titlebar">
+      <div class="tb-left">
+        <span class="wordmark">SampleBetter</span>
+        <span class="tier-pill">FREE 0</span>
+      </div>
+      <div class="tb-controls">
+        <div class="ctrl-btn">—</div>
+        <div class="ctrl-btn">✕</div>
+      </div>
+    </div>
+
+    <div class="win-body">
+      <div class="cards">
+        <div class="card">
+          <div class="card-label">Key</div>
+          <div class="card-val">--</div>
+          <div class="card-sub">—</div>
+        </div>
+        <div class="card">
+          <div class="card-label">BPM</div>
+          <div class="card-val">--</div>
+          <div class="card-sub">—</div>
+        </div>
+      </div>
+      <div class="waveform" id="waveform"></div>
+      <div class="detect-btn">DETECT KEY + BPM</div>
+    </div>
+
+    <!-- Upgrade panel -->
+    <div class="upgrade-panel">
+      <div class="upgrade-header">
+        <div class="upgrade-title">You've used all 15 free detections</div>
+        <div class="upgrade-sub"><span class="warn">All 15 sessions used.</span> Upgrade to keep detecting.</div>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item"><span class="feature-dot"></span>Unlimited detections — no cooldown</div>
+        <div class="feature-item"><span class="feature-dot"></span>Record audio clips directly in-app</div>
+        <div class="feature-item"><span class="feature-dot"></span>Mini-bar overlay — stays on top while you work</div>
+        <div class="feature-item"><span class="feature-dot"></span>Save session history to file</div>
+      </div>
+
+      <div class="upgrade-cta">UPGRADE TO PRO — $29.99</div>
+      <div class="upgrade-price">One-time payment &nbsp;·&nbsp; <span class="price">$29.99</span> &nbsp;·&nbsp; no subscription</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function makeWave(id, seed) {
+  const el = document.getElementById(id);
+  const n = 38;
+  const w = 282;
+  const gap = 2;
+  const bw = (w - (n-1)*gap) / n;
+  const heights = [];
+  let v = seed;
+  for (let i = 0; i < n; i++) {
+    v = (v * 1664525 + 1013904223) & 0xffffffff;
+    heights.push(3 + Math.abs(v % 6));
+  }
+  const mid = (n-1)/2;
+  el.innerHTML = heights.map((h, i) => {
+    const dist = Math.abs(i - mid) / mid;
+    const opacity = 0.12 * (1 - dist*0.5);
+    return `<div class="wbar" style="width:${bw.toFixed(1)}px;height:${h}px;background:#2A2A2A;opacity:${opacity.toFixed(2)}"></div>`;
+  }).join('');
+}
+makeWave('waveform', 77);
+</script>
+</body>
+</html>

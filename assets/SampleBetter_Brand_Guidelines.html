@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SampleBetter — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset & Base ───────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Brand Colors */
+    --teal-50:  #E0FBF6;
+    --teal-100: #B3F4EA;
+    --teal-200: #80ECDA;
+    --teal-300: #4DE3C9;
+    --teal-400: #26D9BB;
+    --teal-500: #00D4B1;
+    --teal-600: #00B89A;
+    --teal-700: #009B82;
+    --teal-800: #007E6A;
+    --teal-900: #005044;
+
+    /* Neutrals */
+    --bg:        #0C0C0C;
+    --surface-1: #141414;
+    --surface-2: #1C1C1C;
+    --surface-3: #252525;
+    --border:    #2E2E2E;
+    --border-subtle: #1E1E1E;
+    --text-1:    #FFFFFF;
+    --text-2:    #A0A0A0;
+    --text-3:    #5A5A5A;
+
+    /* Semantic */
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --error:   #EF4444;
+    --info:    #3B82F6;
+
+    /* Type */
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-1);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ─────────────────────────────────── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 220px; height: 100vh;
+    background: var(--surface-1);
+    border-right: 1px solid var(--border-subtle);
+    padding: 32px 0;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 20px;
+  }
+
+  .nav-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    background: var(--teal-500);
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .nav-logo-mark svg { display: block; }
+
+  .nav-logo-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-1);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-logo-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .nav-section {
+    padding: 0 24px;
+    margin-bottom: 4px;
+  }
+
+  .nav-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin: 20px 0 6px;
+  }
+
+  .nav a {
+    display: block;
+    font-size: 13px;
+    color: var(--text-2);
+    text-decoration: none;
+    padding: 5px 0;
+    transition: color 0.15s;
+  }
+
+  .nav a:hover { color: var(--teal-500); }
+
+  .main {
+    margin-left: 220px;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ────────────────────────────────────── */
+  .hero {
+    padding: 80px 64px 64px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: linear-gradient(135deg, var(--bg) 0%, #0C1A17 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,177,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-500);
+    border: 1px solid rgba(0,212,177,0.25);
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal-500);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--teal-500); }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-2);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .hero-meta-item { }
+
+  .hero-meta-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 3px;
+  }
+
+  .hero-meta-value {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-1);
+  }
+
+  /* ── Sections ────────────────────────────────── */
+  .section {
+    padding: 64px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .section-number {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--teal-500);
+    letter-spacing: 0.05em;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .section-desc {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 40px;
+    margin-top: -24px;
+  }
+
+  /* ── Cards & Grids ───────────────────────────── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .card-sm {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .card-body {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.7;
+  }
+
+  /* ── Strategy ────────────────────────────────── */
+  .archetype-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,177,0.08);
+    border: 1px solid rgba(0,212,177,0.2);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal-400);
+    margin-bottom: 32px;
+  }
+
+  .personality-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text-2);
+  }
+
+  .tag-teal {
+    background: rgba(0,212,177,0.08);
+    border-color: rgba(0,212,177,0.2);
+    color: var(--teal-400);
+  }
+
+  .promise-box {
+    background: var(--surface-2);
+    border-left: 3px solid var(--teal-500);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+
+  .promise-box p {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--text-1);
+    line-height: 1.5;
+  }
+
+  /* ── Logo Directions ─────────────────────────── */
+  .logo-direction {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .logo-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+    background: #0C0C0C;
+    min-height: 200px;
+  }
+
+  .logo-preview.light-bg {
+    background: #F5F5F5;
+  }
+
+  .logo-preview.brand-bg {
+    background: #003D35;
+  }
+
+  .logo-details {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* Logo SVG Concepts */
+  .logo-concept-1 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-mark-plus {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .logo-wordmark {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+
+  .logo-wordmark-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #606060;
+    margin-top: 2px;
+  }
+
+  .logo-concept-2 {
+    text-align: center;
+  }
+
+  .logo-concept-3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ── Color System ────────────────────────────── */
+  .color-hero {
+    display: flex;
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 80px;
+    margin-bottom: 32px;
+  }
+
+  .color-hero-swatch {
+    flex: 1;
+    cursor: pointer;
+    transition: flex 0.3s ease;
+  }
+
+  .color-hero-swatch:hover { flex: 3; }
+
+  .color-scale {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .color-swatch {
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .color-swatch:hover { transform: scaleY(1.05); transform-origin: bottom; z-index: 1; }
+
+  .swatch-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+    line-height: 1.2;
+  }
+
+  .color-token-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .color-token {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+  }
+
+  .color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .color-token-info { }
+
+  .color-token-name {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-1);
+    margin-bottom: 1px;
+  }
+
+  .color-token-hex {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-3);
+  }
+
+  /* Semantic Colors */
+  .semantic-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .semantic-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .semantic-top {
+    height: 48px;
+  }
+
+  .semantic-bottom {
+    padding: 10px 12px;
+    background: var(--surface-1);
+  }
+
+  .semantic-name {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-1);
+  }
+
+  .semantic-hex {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-3);
+    margin-top: 1px;
+  }
+
+  .semantic-use {
+    font-size: 11px;
+    color: var(--text-2);
+    margin-top: 4px;
+  }
+
+  /* ── Typography ──────────────────────────────── */
+  .type-specimen {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .type-specimen-preview {
+    padding: 32px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .type-specimen-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 32px;
+  }
+
+  .type-meta-item {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  .type-meta-item strong {
+    color: var(--text-2);
+    font-weight: 500;
+  }
+
+  .display-text {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--text-1);
+  }
+
+  .heading-1 {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .heading-2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .heading-3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .body-lg {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+
+  .body-md {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  .label-text {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .mono-text {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--teal-400);
+  }
+
+  .type-pair-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  /* ── Voice ───────────────────────────────────── */
+  .voice-example {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+  }
+
+  .voice-do {
+    border-left: 2px solid var(--success);
+  }
+
+  .voice-dont {
+    border-left: 2px solid var(--error);
+  }
+
+  .voice-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .voice-tag.do { color: var(--success); }
+  .voice-tag.dont { color: var(--error); }
+
+  .voice-text {
+    font-size: 14px;
+    color: var(--text-1);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ── Iconography ─────────────────────────────── */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .icon-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 8px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+  }
+
+  .icon-cell svg { color: var(--text-2); }
+
+  .icon-cell-label {
+    font-size: 9px;
+    color: var(--text-3);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .icon-rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  /* ── Motion ──────────────────────────────────── */
+  .motion-demo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .motion-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .motion-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--teal-500);
+    margin: 0 auto 16px;
+  }
+
+  .motion-micro .motion-dot:hover {
+    transform: scale(1.5);
+    transition: transform 0.15s ease;
+  }
+
+  .motion-std .motion-dot:hover {
+    transform: translateX(24px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .motion-emph .motion-dot:hover {
+    transform: scale(0) rotate(180deg);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .motion-name {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .motion-duration {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--teal-500);
+    margin-bottom: 6px;
+  }
+
+  .motion-use {
+    font-size: 11px;
+    color: var(--text-3);
+    line-height: 1.4;
+  }
+
+  /* ── Brand Kit Checklist ─────────────────────── */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .check-box.done {
+    background: var(--teal-500);
+    border-color: var(--teal-500);
+  }
+
+  /* ── Usage Rules ─────────────────────────────── */
+  .rule-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .rule-good {
+    border: 1px solid rgba(34,197,94,0.2);
+    background: rgba(34,197,94,0.04);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .rule-bad {
+    border: 1px solid rgba(239,68,68,0.2);
+    background: rgba(239,68,68,0.04);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .rule-preview {
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .rule-caption {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .rule-good .rule-caption { color: var(--success); }
+  .rule-bad .rule-caption { color: var(--error); }
+
+  /* ── Divider ─────────────────────────────────── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    margin: 32px 0;
+  }
+
+  /* ── Sub-header ──────────────────────────────── */
+  .sub-header {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    margin-top: 32px;
+    color: var(--text-1);
+  }
+
+  .sub-header:first-of-type { margin-top: 0; }
+
+  /* ── Scrollbar ───────────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* ── Inline code ─────────────────────────────── */
+  code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--teal-400);
+  }
+
+  /* ── Print ───────────────────────────────────── */
+  @media print {
+    .nav { display: none; }
+    .main { margin-left: 0; }
+    .section { padding: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Sidebar Nav ──────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <rect x="7" y="1" width="4" height="16" fill="white"/>
+        <rect x="1" y="7" width="16" height="4" fill="white"/>
+      </svg>
+    </div>
+    <div class="nav-logo-name">SampleBetter</div>
+    <div class="nav-logo-sub">Brand Guidelines v1.0</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Foundation</div>
+    <a href="#strategy">Brand Strategy</a>
+    <a href="#logo">Logo System</a>
+
+    <div class="nav-label">Visual</div>
+    <a href="#color">Color System</a>
+    <a href="#typography">Typography</a>
+    <a href="#imagery">Imagery</a>
+    <a href="#iconography">Iconography</a>
+    <a href="#motion">Motion</a>
+
+    <div class="nav-label">Language</div>
+    <a href="#voice">Brand Voice</a>
+
+    <div class="nav-label">Assets</div>
+    <a href="#brandkit">Brand Kit</a>
+  </div>
+</nav>
+
+<!-- ── Main Content ─────────────────────────────── -->
+<main class="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">Brand Guidelines</div>
+    <h1>SampleBetter<br><span>Brand Identity</span></h1>
+    <p class="hero-sub">A complete visual and verbal identity system for SampleBetter — the minimal, precise Key & BPM detector for music creators.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Version</div>
+        <div class="hero-meta-value">1.0</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Product</div>
+        <div class="hero-meta-value">Key · BPM Detector</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Archetype</div>
+        <div class="hero-meta-value">The Creator</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Position</div>
+        <div class="hero-meta-value">Minimal · Precise</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 01. BRAND STRATEGY ─────────────────────── -->
+  <section class="section" id="strategy">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Brand Strategy</h2>
+    </div>
+
+    <!-- Archetype -->
+    <div class="sub-header">Brand Archetype</div>
+    <div class="archetype-badge">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <circle cx="7" cy="7" r="6.5" stroke="currentColor"/>
+        <path d="M5 7l2 2 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      The Creator — "I make something of enduring value"
+    </div>
+
+    <p class="section-desc" style="margin-top: 0; margin-bottom: 32px;">
+      SampleBetter is a tool that empowers artists to create better. Like all great Creator brands, it stays invisible when it's working — giving credit to the artist, not the tool.
+    </p>
+
+    <!-- Personality -->
+    <div class="grid-2" style="gap: 24px; margin-bottom: 32px;">
+      <div>
+        <div class="sub-header">Brand Personality</div>
+        <p style="font-size: 13px; color: var(--text-2); margin-bottom: 12px;">Five words that describe SampleBetter as a person:</p>
+        <div class="personality-tags">
+          <span class="tag tag-teal">Precise</span>
+          <span class="tag tag-teal">Minimal</span>
+          <span class="tag tag-teal">Confident</span>
+          <span class="tag tag-teal">Purposeful</span>
+          <span class="tag tag-teal">Elegant</span>
+        </div>
+      </div>
+      <div>
+        <div class="sub-header">Competitive Position</div>
+        <div class="card-sm" style="margin-top: 0;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Market tier</span>
+              <span style="color: var(--text-1); font-weight: 500;">Accessible · Free</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Tone</span>
+              <span style="color: var(--text-1); font-weight: 500;">Serious · Focused</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Category</span>
+              <span style="color: var(--text-1); font-weight: 500;">Music utility tool</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Differentiator</span>
+              <span style="color: var(--text-1); font-weight: 500;">Floating overlay, real-time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Promise -->
+    <div class="sub-header">Brand Promise</div>
+    <div class="promise-box">
+      <p>"Know what you're hearing — instantly, accurately, without interrupting your flow."</p>
+    </div>
+
+    <!-- Target Audience -->
+    <div class="sub-header">Target Audience</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-label">Primary</div>
+        <div class="card-title">Beatmakers & Producers</div>
+        <div class="card-body">Sampling from Spotify, YouTube, or vinyl. Needs to know the key instantly to chop, pitch-match, and layer samples in their DAW. Time is creative currency.</div>
+        <div class="personality-tags" style="margin-top: 12px;">
+          <span class="tag" style="font-size: 10px;">DAW users</span>
+          <span class="tag" style="font-size: 10px;">Lo-fi / Hip-hop</span>
+          <span class="tag" style="font-size: 10px;">Sample flippers</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Secondary</div>
+        <div class="card-title">DJs & Performers</div>
+        <div class="card-body">Mixing live, needs BPM confirmation in real-time to maintain energy on the floor. Confidence during performance is everything.</div>
+        <div class="personality-tags" style="margin-top: 12px;">
+          <span class="tag" style="font-size: 10px;">Rekordbox users</span>
+          <span class="tag" style="font-size: 10px;">Live mixers</span>
+          <span class="tag" style="font-size: 10px;">Mobile DJs</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Tertiary</div>
+        <div class="card-title">Music Hobbyists</div>
+        <div class="card-body">Learning songs by ear, figuring out keys to jam along or transcribe. Wants a simple, non-intimidating tool that just works.</div>
+        <div class="personality-tags" style="margin-top: 12px;">
+          <span class="tag" style="font-size: 10px;">Guitar / piano</span>
+          <span class="tag" style="font-size: 10px;">Learners</span>
+          <span class="tag" style="font-size: 10px;">Hobbyists</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── 02. LOGO SYSTEM ────────────────────────── -->
+  <section class="section" id="logo">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Logo System</h2>
+    </div>
+    <p class="section-desc">Three logo directions, each with a distinct personality. Direction A is the established mark and primary usage. Directions B and C are conceptual explorations for future consideration.</p>
+
+    <div class="grid-3">
+
+      <!-- Direction A: Plus + Wordmark (Existing) -->
+      <div class="logo-direction">
+        <div class="logo-preview">
+          <div class="logo-concept-1">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+              <rect x="17" y="2" width="10" height="40" fill="#00D4B1" rx="1"/>
+              <rect x="2" y="17" width="40" height="10" fill="#00D4B1" rx="1"/>
+            </svg>
+            <div>
+              <div class="logo-wordmark">SampleBetter</div>
+              <div class="logo-wordmark-sub">KEY · BPM DETECTOR</div>
+            </div>
+          </div>
+        </div>
+        <div class="logo-details">
+          <div class="card-label">Direction A — Primary ✦</div>
+          <div class="card-title" style="font-size: 14px;">Plus Mark + Wordmark</div>
+          <div class="card-body">The established mark. The plus (+) communicates "adding knowledge" and upgrading the sample workflow. Clean, geometric, immediately recognizable at any size.</div>
+          <div class="personality-tags" style="margin-top: 10px;">
+            <span class="tag" style="font-size: 10px;">Geometric</span>
+            <span class="tag" style="font-size: 10px;">Precise</span>
+            <span class="tag" style="font-size: 10px;">Confident</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direction B: Waveform lettermark -->
+      <div class="logo-direction">
+        <div class="logo-preview">
+          <div style="text-align: center;">
+            <!-- Waveform-style SB mark -->
+            <svg width="120" height="48" viewBox="0 0 120 48" fill="none">
+              <!-- Abstract waveform bars -->
+              <rect x="0" y="20" width="6" height="8" fill="#00D4B1" rx="1" opacity="0.4"/>
+              <rect x="9" y="14" width="6" height="20" fill="#00D4B1" rx="1" opacity="0.6"/>
+              <rect x="18" y="6" width="6" height="36" fill="#00D4B1" rx="1"/>
+              <rect x="27" y="10" width="6" height="28" fill="#00D4B1" rx="1" opacity="0.8"/>
+              <rect x="36" y="18" width="6" height="12" fill="#00D4B1" rx="1" opacity="0.5"/>
+              <!-- divider -->
+              <rect x="50" y="0" width="1" height="48" fill="#2E2E2E"/>
+              <!-- SB text -->
+              <text x="60" y="31" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="white" letter-spacing="-1">SB</text>
+            </svg>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; color: #606060; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 8px;">SampleBetter</div>
+          </div>
+        </div>
+        <div class="logo-details">
+          <div class="card-label">Direction B — Alternate</div>
+          <div class="card-title" style="font-size: 14px;">Waveform + Lettermark</div>
+          <div class="card-body">An audio waveform visualization paired with "SB" lettermark. Leans more into the music tech category and communicates audio analysis more literally.</div>
+          <div class="personality-tags" style="margin-top: 10px;">
+            <span class="tag" style="font-size: 10px;">Technical</span>
+            <span class="tag" style="font-size: 10px;">Music-native</span>
+            <span class="tag" style="font-size: 10px;">Dynamic</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direction C: Minimal wordmark -->
+      <div class="logo-direction">
+        <div class="logo-preview">
+          <div style="text-align: center;">
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 300; letter-spacing: -0.02em; color: white;">
+              sample<span style="color: #00D4B1; font-weight: 700;">+</span>better
+            </div>
+            <div style="width: 100%; height: 1px; background: linear-gradient(90deg, transparent, #00D4B1, transparent); margin: 10px 0 8px;"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #505050; letter-spacing: 0.18em; text-transform: uppercase;">KEY · BPM DETECTOR</div>
+          </div>
+        </div>
+        <div class="logo-details">
+          <div class="card-label">Direction C — Minimal</div>
+          <div class="card-title" style="font-size: 14px;">Inline Wordmark</div>
+          <div class="card-body">Ultra-minimal lowercase wordmark with teal "+" as a visual accent at the brand's heart. Works beautifully on websites and marketing materials at large sizes.</div>
+          <div class="personality-tags" style="margin-top: 10px;">
+            <span class="tag" style="font-size: 10px;">Understated</span>
+            <span class="tag" style="font-size: 10px;">Type-forward</span>
+            <span class="tag" style="font-size: 10px;">Elegant</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Logo on different backgrounds -->
+    <div class="sub-header" style="margin-top: 40px;">Logo on Backgrounds</div>
+    <div class="grid-3">
+      <div class="logo-direction">
+        <div class="logo-preview" style="padding: 32px;">
+          <div class="logo-concept-1">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="14" y="1" width="8" height="34" fill="#00D4B1" rx="1"/>
+              <rect x="1" y="14" width="34" height="8" fill="#00D4B1" rx="1"/>
+            </svg>
+            <div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: white;">SampleBetter</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: #606060; margin-top: 2px;">KEY · BPM DETECTOR</div>
+            </div>
+          </div>
+        </div>
+        <div class="logo-details"><div class="card-label">On Dark — Primary use</div></div>
+      </div>
+      <div class="logo-direction">
+        <div class="logo-preview light-bg" style="padding: 32px;">
+          <div class="logo-concept-1">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="14" y="1" width="8" height="34" fill="#009B82" rx="1"/>
+              <rect x="1" y="14" width="34" height="8" fill="#009B82" rx="1"/>
+            </svg>
+            <div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: #0C0C0C;">SampleBetter</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: #888; margin-top: 2px;">KEY · BPM DETECTOR</div>
+            </div>
+          </div>
+        </div>
+        <div class="logo-details"><div class="card-label">On Light — Darken teal to 700</div></div>
+      </div>
+      <div class="logo-direction">
+        <div class="logo-preview brand-bg" style="padding: 32px;">
+          <div class="logo-concept-1">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="14" y="1" width="8" height="34" fill="#FFFFFF" rx="1"/>
+              <rect x="1" y="14" width="34" height="8" fill="#FFFFFF" rx="1"/>
+            </svg>
+            <div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: white;">SampleBetter</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 2px;">KEY · BPM DETECTOR</div>
+            </div>
+          </div>
+        </div>
+        <div class="logo-details"><div class="card-label">On Brand — All white mark</div></div>
+      </div>
+    </div>
+
+    <!-- Usage rules -->
+    <div class="sub-header">Usage Rules</div>
+    <div class="rule-row">
+      <div class="rule-good">
+        <div class="rule-preview">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect x="14" y="1" width="8" height="34" fill="#00D4B1" rx="1"/>
+            <rect x="1" y="14" width="34" height="8" fill="#00D4B1" rx="1"/>
+          </svg>
+        </div>
+        <div class="rule-caption">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M3.5 6l2 2 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Use the teal mark on dark backgrounds
+        </div>
+      </div>
+      <div class="rule-bad">
+        <div class="rule-preview">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="opacity: 0.3;">
+            <rect x="14" y="1" width="8" height="34" fill="#00D4B1" rx="1" transform="skewX(-10)"/>
+            <rect x="1" y="14" width="34" height="8" fill="#00D4B1" rx="1" transform="skewX(-10)"/>
+          </svg>
+        </div>
+        <div class="rule-caption">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M3.5 3.5l5 5M8.5 3.5l-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Never stretch, skew, rotate, or distort the mark
+        </div>
+      </div>
+      <div class="rule-good">
+        <div class="rule-preview">
+          <div style="background: #0C0C0C; padding: 12px; border-radius: 6px; display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="8" y="1" width="4" height="18" fill="#00D4B1" rx="0.5"/>
+              <rect x="1" y="8" width="18" height="4" fill="#00D4B1" rx="0.5"/>
+            </svg>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: white;">SampleBetter</span>
+          </div>
+        </div>
+        <div class="rule-caption">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M3.5 6l2 2 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Maintain clear space equal to mark height on all sides
+        </div>
+      </div>
+      <div class="rule-bad">
+        <div class="rule-preview">
+          <div style="display: flex; align-items: center; gap: 4px;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="8" y="1" width="4" height="18" fill="#FF6B6B" rx="0.5"/>
+              <rect x="1" y="8" width="18" height="4" fill="#FF6B6B" rx="0.5"/>
+            </svg>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: white;">SampleBetter</span>
+          </div>
+        </div>
+        <div class="rule-caption">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M3.5 3.5l5 5M8.5 3.5l-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Never recolor the mark in non-brand colors
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── 03. COLOR SYSTEM ───────────────────────── -->
+  <section class="section" id="color">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Color System</h2>
+    </div>
+    <p class="section-desc">A dark-first palette built for high-contrast readability on screen. Teal is the single brand color — used precisely and with restraint.</p>
+
+    <!-- Primary Teal Scale -->
+    <div class="sub-header">Primary — Teal Scale</div>
+    <div class="color-scale">
+      <div class="color-swatch" style="background: #E0FBF6; height: 70px;">
+        <span class="swatch-label" style="color: #009B82;">50<br>#E0FBF6</span>
+      </div>
+      <div class="color-swatch" style="background: #B3F4EA; height: 70px;">
+        <span class="swatch-label" style="color: #009B82;">100<br>#B3F4EA</span>
+      </div>
+      <div class="color-swatch" style="background: #80ECDA; height: 70px;">
+        <span class="swatch-label" style="color: #007E6A;">200<br>#80ECDA</span>
+      </div>
+      <div class="color-swatch" style="background: #4DE3C9; height: 70px;">
+        <span class="swatch-label" style="color: #006456;">300<br>#4DE3C9</span>
+      </div>
+      <div class="color-swatch" style="background: #26D9BB; height: 70px;">
+        <span class="swatch-label" style="color: #004C41;">400<br>#26D9BB</span>
+      </div>
+      <div class="color-swatch" style="background: #00D4B1; height: 70px; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.3); border-radius: 3px; padding: 2px 5px; font-size: 8px; color: white; font-family: 'JetBrains Mono', monospace; font-weight: 500;">PRIMARY</div>
+        <span class="swatch-label" style="color: rgba(0,0,0,0.5);">500<br>#00D4B1</span>
+      </div>
+      <div class="color-swatch" style="background: #00B89A; height: 70px;">
+        <span class="swatch-label" style="color: rgba(255,255,255,0.6);">600<br>#00B89A</span>
+      </div>
+      <div class="color-swatch" style="background: #009B82; height: 70px;">
+        <span class="swatch-label" style="color: rgba(255,255,255,0.7);">700<br>#009B82</span>
+      </div>
+      <div class="color-swatch" style="background: #007E6A; height: 70px;">
+        <span class="swatch-label" style="color: rgba(255,255,255,0.7);">800<br>#007E6A</span>
+      </div>
+      <div class="color-swatch" style="background: #005044; height: 70px;">
+        <span class="swatch-label" style="color: rgba(255,255,255,0.6);">900<br>#005044</span>
+      </div>
+    </div>
+    <p style="font-size: 11px; color: var(--text-3); margin-bottom: 32px;">Use <strong style="color: var(--teal-500);">500</strong> on dark backgrounds · Use <strong style="color: var(--teal-500);">700</strong> on light backgrounds · Always confirm WCAG AA contrast (≥ 4.5:1)</p>
+
+    <!-- Neutral Scale -->
+    <div class="sub-header">Neutral Scale</div>
+    <div class="color-token-grid">
+      <div class="color-token">
+        <div class="color-dot" style="background: #0C0C0C; border: 1px solid #2E2E2E;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--bg</div>
+          <div class="color-token-hex">#0C0C0C · Background</div>
+        </div>
+      </div>
+      <div class="color-token">
+        <div class="color-dot" style="background: #141414;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--surface-1</div>
+          <div class="color-token-hex">#141414 · Cards, nav</div>
+        </div>
+      </div>
+      <div class="color-token">
+        <div class="color-dot" style="background: #1C1C1C;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--surface-2</div>
+          <div class="color-token-hex">#1C1C1C · Inputs, wells</div>
+        </div>
+      </div>
+      <div class="color-token">
+        <div class="color-dot" style="background: #252525;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--surface-3</div>
+          <div class="color-token-hex">#252525 · Hover states</div>
+        </div>
+      </div>
+      <div class="color-token">
+        <div class="color-dot" style="background: #2E2E2E;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--border</div>
+          <div class="color-token-hex">#2E2E2E · Dividers, borders</div>
+        </div>
+      </div>
+      <div class="color-token">
+        <div class="color-dot" style="background: #1E1E1E;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--border-subtle</div>
+          <div class="color-token-hex">#1E1E1E · Subtle dividers</div>
+        </div>
+      </div>
+      <div class="color-token">
+        <div class="color-dot" style="background: #FFFFFF;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--text-1</div>
+          <div class="color-token-hex">#FFFFFF · Primary text</div>
+        </div>
+      </div>
+      <div class="color-token">
+        <div class="color-dot" style="background: #A0A0A0;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--text-2</div>
+          <div class="color-token-hex">#A0A0A0 · Secondary text</div>
+        </div>
+      </div>
+      <div class="color-token">
+        <div class="color-dot" style="background: #5A5A5A;"></div>
+        <div class="color-token-info">
+          <div class="color-token-name">--text-3</div>
+          <div class="color-token-hex">#5A5A5A · Placeholder, labels</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Semantic -->
+    <div class="sub-header">Semantic Colors</div>
+    <div class="semantic-row">
+      <div class="semantic-card">
+        <div class="semantic-top" style="background: #22C55E;"></div>
+        <div class="semantic-bottom">
+          <div class="semantic-name">Success</div>
+          <div class="semantic-hex">#22C55E</div>
+          <div class="semantic-use">Detection confirmed, save success, connected state</div>
+        </div>
+      </div>
+      <div class="semantic-card">
+        <div class="semantic-top" style="background: #F59E0B;"></div>
+        <div class="semantic-bottom">
+          <div class="semantic-name">Warning</div>
+          <div class="semantic-hex">#F59E0B</div>
+          <div class="semantic-use">Low confidence detection, unsaved state</div>
+        </div>
+      </div>
+      <div class="semantic-card">
+        <div class="semantic-top" style="background: #EF4444;"></div>
+        <div class="semantic-bottom">
+          <div class="semantic-name">Error</div>
+          <div class="semantic-hex">#EF4444</div>
+          <div class="semantic-use">Audio capture failure, no signal, critical alerts</div>
+        </div>
+      </div>
+      <div class="semantic-card">
+        <div class="semantic-top" style="background: #3B82F6;"></div>
+        <div class="semantic-bottom">
+          <div class="semantic-name">Info</div>
+          <div class="semantic-hex">#3B82F6</div>
+          <div class="semantic-use">Tips, onboarding hints, update notifications</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── 04. TYPOGRAPHY ─────────────────────────── -->
+  <section class="section" id="typography">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Typography</h2>
+    </div>
+    <p class="section-desc">Two typefaces. Space Grotesk for brand moments and headings — geometric, distinct, memorable. Inter for all body copy and UI text — neutral, readable, trusted.</p>
+
+    <!-- Display -->
+    <div class="type-specimen">
+      <div class="type-specimen-preview">
+        <div class="display-text">Know Your Key.<br>Feel the BPM.</div>
+      </div>
+      <div class="type-specimen-meta">
+        <div class="type-meta-item"><strong>Space Grotesk</strong></div>
+        <div class="type-meta-item">Weight: <strong>700 Bold</strong></div>
+        <div class="type-meta-item">Size: <strong>48–72px</strong></div>
+        <div class="type-meta-item">Tracking: <strong>-0.04em</strong></div>
+        <div class="type-meta-item">Use: <strong>Hero text, marketing moments</strong></div>
+      </div>
+    </div>
+
+    <!-- Headings -->
+    <div class="type-specimen">
+      <div class="type-specimen-preview" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="heading-1">Real-time detection for every creator</div>
+        <div class="heading-2">Key & BPM Analysis</div>
+        <div class="heading-3">Audio Capture Settings</div>
+      </div>
+      <div class="type-specimen-meta">
+        <div class="type-meta-item"><strong>Space Grotesk</strong></div>
+        <div class="type-meta-item">H1: <strong>36px / 700</strong></div>
+        <div class="type-meta-item">H2: <strong>24px / 600</strong></div>
+        <div class="type-meta-item">H3: <strong>18px / 600</strong></div>
+        <div class="type-meta-item">Use: <strong>All headings in UI and docs</strong></div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="type-specimen">
+      <div class="type-specimen-preview" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="body-lg">SampleBetter listens to your system audio and detects the musical key and tempo in real time — without interrupting your workflow.</div>
+        <div class="body-md">Uses Krumhansl-Schmuckler key profiles matched against chromagram features. Best accuracy with 5–8 seconds of melodic content.</div>
+      </div>
+      <div class="type-specimen-meta">
+        <div class="type-meta-item"><strong>Inter</strong></div>
+        <div class="type-meta-item">Body LG: <strong>16px / 400</strong></div>
+        <div class="type-meta-item">Body MD: <strong>14px / 400</strong></div>
+        <div class="type-meta-item">Line height: <strong>1.65–1.7</strong></div>
+        <div class="type-meta-item">Use: <strong>All running text</strong></div>
+      </div>
+    </div>
+
+    <!-- Label + Mono -->
+    <div class="type-pair-row">
+      <div class="type-specimen">
+        <div class="type-specimen-preview" style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="label-text">Audio Input</div>
+          <div class="label-text">Key Detected</div>
+          <div class="label-text">Confidence Score</div>
+        </div>
+        <div class="type-specimen-meta">
+          <div class="type-meta-item"><strong>Inter</strong></div>
+          <div class="type-meta-item">11px / 600, 0.08em tracking</div>
+          <div class="type-meta-item">Use: <strong>Labels, tags, UI metadata</strong></div>
+        </div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-specimen-preview" style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="mono-text">C# Major · 128.5 BPM</div>
+          <div style="font-family: var(--font-mono); font-size: 14px; color: var(--text-2);">dist\SampleBetter.exe</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-3);">CsharpMajor_128bpm_track.mp3</div>
+        </div>
+        <div class="type-specimen-meta">
+          <div class="type-meta-item"><strong>JetBrains Mono</strong></div>
+          <div class="type-meta-item">12–14px / 400–500</div>
+          <div class="type-meta-item">Use: <strong>Key/BPM readout, filenames, code</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Type rules -->
+    <div class="sub-header">Typography Rules</div>
+    <div class="grid-2">
+      <div class="card-sm">
+        <div class="card-label">Do</div>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px;">
+          <li style="font-size: 12px; color: var(--text-2); display: flex; gap: 6px;"><span style="color: var(--success);">✓</span> Max 2 typefaces per layout</li>
+          <li style="font-size: 12px; color: var(--text-2); display: flex; gap: 6px;"><span style="color: var(--success);">✓</span> Use negative letter-spacing on large headings (-0.02 to -0.04em)</li>
+          <li style="font-size: 12px; color: var(--text-2); display: flex; gap: 6px;"><span style="color: var(--success);">✓</span> Limit body text line length to 65–75 characters</li>
+          <li style="font-size: 12px; color: var(--text-2); display: flex; gap: 6px;"><span style="color: var(--success);">✓</span> Use JetBrains Mono for all key/BPM data display</li>
+        </ul>
+      </div>
+      <div class="card-sm">
+        <div class="card-label">Don't</div>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px;">
+          <li style="font-size: 12px; color: var(--text-2); display: flex; gap: 6px;"><span style="color: var(--error);">✗</span> Never stretch or condense letterforms</li>
+          <li style="font-size: 12px; color: var(--text-2); display: flex; gap: 6px;"><span style="color: var(--error);">✗</span> Avoid using bold for long body copy passages</li>
+          <li style="font-size: 12px; color: var(--text-2); display: flex; gap: 6px;"><span style="color: var(--error);">✗</span> Don't use --text-3 for body copy (insufficient contrast)</li>
+          <li style="font-size: 12px; color: var(--text-2); display: flex; gap: 6px;"><span style="color: var(--error);">✗</span> Don't combine Space Grotesk and Inter in a single sentence</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── 05. IMAGERY ────────────────────────────── -->
+  <section class="section" id="imagery">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Imagery & Illustration</h2>
+    </div>
+    <p class="section-desc">Photography and visual content should feel like a still from a producer's session — intimate, real, and focused on the work, not the performer.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-label">Photography Style</div>
+        <div class="card-title">Documentary</div>
+        <div class="card-body">Candid shots of creators in their natural environment — bedroom studios, headphones on, screen glow reflecting off their face. Authentic over aspirational. No stock-photo vibes.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Subject Matter</div>
+        <div class="card-title">The Work, Not the Person</div>
+        <div class="card-body">Focus on the screen, the gear, the waveform. When people appear, they're doing something — not posing. Diverse representation without tokenism.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Post-Processing</div>
+        <div class="card-title">Cool-toned & Minimal</div>
+        <div class="card-body">Desaturate slightly. Pull shadows toward teal. High contrast. Avoid warm, golden-hour tones — SampleBetter is a night-owl, screen-glow brand.</div>
+      </div>
+    </div>
+
+    <div class="sub-header">UI Illustration Style</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Empty States & Onboarding</div>
+        <div class="card-title">Minimal Line Art</div>
+        <div class="card-body">When illustration is needed for empty states or onboarding, use simple 1.5px stroke line art in teal-500 on dark backgrounds. No fill, no shadows, no gradients. Think "oscilloscope aesthetic."</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Marketing Graphics</div>
+        <div class="card-title">Abstract Waveforms</div>
+        <div class="card-body">Use waveform visualizations, chromagram grids, or frequency spectrum patterns as background textures. Always rendered in teal at low opacity (5–15%) over the dark background.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── 06. ICONOGRAPHY ────────────────────────── -->
+  <section class="section" id="iconography">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <h2 class="section-title">Iconography</h2>
+    </div>
+    <p class="section-desc">Use Lucide Icons — a clean, consistent 2px stroke icon library that matches SampleBetter's minimal aesthetic perfectly.</p>
+
+    <div class="grid-2" style="gap: 24px;">
+      <div>
+        <div class="sub-header">Icon Style Specification</div>
+        <div class="card-sm">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Library</span>
+              <span style="color: var(--text-1); font-weight: 500; font-family: var(--font-mono);">Lucide Icons</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Style</span>
+              <span style="color: var(--text-1); font-weight: 500;">Outline (stroke only)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Stroke weight</span>
+              <span style="color: var(--text-1); font-weight: 500; font-family: var(--font-mono);">2px</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Corner style</span>
+              <span style="color: var(--text-1); font-weight: 500;">Slightly rounded (r=2)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Sizes</span>
+              <span style="color: var(--text-1); font-weight: 500; font-family: var(--font-mono);">16px · 20px · 24px</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Active color</span>
+              <span style="color: var(--teal-500); font-weight: 500;">Teal 500</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <span style="color: var(--text-3);">Default color</span>
+              <span style="color: var(--text-1); font-weight: 500;">Text-2 (#A0A0A0)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sub-header">Core App Icons</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+          <!-- Play -->
+          <div class="icon-cell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span class="icon-cell-label">Listen</span>
+          </div>
+          <!-- Record -->
+          <div class="icon-cell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" style="color: #EF4444;"/></svg>
+            <span class="icon-cell-label">Record</span>
+          </div>
+          <!-- Save -->
+          <div class="icon-cell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span class="icon-cell-label">Save</span>
+          </div>
+          <!-- Music -->
+          <div class="icon-cell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span class="icon-cell-label">Key</span>
+          </div>
+          <!-- Activity/BPM -->
+          <div class="icon-cell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span class="icon-cell-label">BPM</span>
+          </div>
+          <!-- Settings -->
+          <div class="icon-cell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="icon-cell-label">Settings</span>
+          </div>
+          <!-- Minimize -->
+          <div class="icon-cell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="icon-cell-label">Minimize</span>
+          </div>
+          <!-- Close -->
+          <div class="icon-cell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span class="icon-cell-label">Close</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── 07. MOTION ─────────────────────────────── -->
+  <section class="section" id="motion">
+    <div class="section-header">
+      <span class="section-number">07</span>
+      <h2 class="section-title">Motion & Animation</h2>
+    </div>
+    <p class="section-desc">Motion should feel precise and deliberate — never flashy. SampleBetter is a utility tool; animations serve clarity, not entertainment.</p>
+
+    <div class="motion-demo">
+      <div class="motion-card">
+        <div style="font-family: var(--font-mono); font-size: 10px; color: var(--teal-500); letter-spacing: 0.08em; margin-bottom: 16px; text-transform: uppercase;">Micro</div>
+        <div style="font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 4px;">150ms</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-3); margin-bottom: 16px;">ease-out</div>
+        <div style="font-size: 12px; color: var(--text-2); line-height: 1.5;">Button hover states, icon swaps, toggle switches, checkbox ticks</div>
+      </div>
+      <div class="motion-card">
+        <div style="font-family: var(--font-mono); font-size: 10px; color: var(--teal-500); letter-spacing: 0.08em; margin-bottom: 16px; text-transform: uppercase;">Standard</div>
+        <div style="font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 4px;">300ms</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-3); margin-bottom: 16px;">cubic-bezier(0.4, 0, 0.2, 1)</div>
+        <div style="font-size: 12px; color: var(--text-2); line-height: 1.5;">Panel slides, dropdown menus, modal entrances, tab transitions</div>
+      </div>
+      <div class="motion-card">
+        <div style="font-family: var(--font-mono); font-size: 10px; color: var(--teal-500); letter-spacing: 0.08em; margin-bottom: 16px; text-transform: uppercase;">Emphasis</div>
+        <div style="font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 4px;">500ms</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-3); margin-bottom: 16px;">spring(0.34, 1.56, 0.64, 1)</div>
+        <div style="font-size: 12px; color: var(--text-2); line-height: 1.5;">Key detection result reveal, BPM lock-in animation, first launch</div>
+      </div>
+    </div>
+
+    <div class="sub-header">Motion Principles</div>
+    <div class="grid-2">
+      <div class="card-sm">
+        <div class="card-label">BPM Pulse Animation</div>
+        <div style="font-size: 13px; color: var(--text-2); line-height: 1.6;">The BPM display should pulse subtly in sync with the detected tempo — a 1px border glow on <code>--teal-500</code> that fades in/out. This is SampleBetter's signature interaction.</div>
+      </div>
+      <div class="card-sm">
+        <div class="card-label">Key Change Transition</div>
+        <div style="font-size: 13px; color: var(--text-2); line-height: 1.6;">When the detected key changes, the readout should cross-fade (not cut). Use a 200ms opacity transition — new value fades in as old value fades out at 50% overlap.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── 08. BRAND VOICE ────────────────────────── -->
+  <section class="section" id="voice">
+    <div class="section-header">
+      <span class="section-number">08</span>
+      <h2 class="section-title">Brand Voice</h2>
+    </div>
+    <p class="section-desc">SampleBetter speaks like a brilliant collaborator — one who says exactly what needs to be said and then gets out of the way.</p>
+
+    <!-- Tone sliders visual -->
+    <div class="card" style="margin-bottom: 32px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); margin-bottom: 4px;"><span>Formal</span><span>Casual</span></div>
+          <div style="height: 4px; background: var(--surface-3); border-radius: 2px; margin-bottom: 16px;">
+            <div style="height: 100%; width: 35%; background: var(--teal-500); border-radius: 2px;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); margin-bottom: 4px;"><span>Serious</span><span>Playful</span></div>
+          <div style="height: 4px; background: var(--surface-3); border-radius: 2px;">
+            <div style="height: 100%; width: 28%; background: var(--teal-500); border-radius: 2px;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); margin-bottom: 4px;"><span>Expert</span><span>Approachable</span></div>
+          <div style="height: 4px; background: var(--surface-3); border-radius: 2px; margin-bottom: 16px;">
+            <div style="height: 100%; width: 45%; background: var(--teal-500); border-radius: 2px;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); margin-bottom: 4px;"><span>Verbose</span><span>Terse</span></div>
+          <div style="height: 4px; background: var(--surface-3); border-radius: 2px;">
+            <div style="height: 100%; width: 75%; background: var(--teal-500); border-radius: 2px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 32px;">
+
+      <div class="card">
+        <div class="card-label">Characteristic 1</div>
+        <div class="card-title">Precise, not pedantic</div>
+        <div class="card-body">SampleBetter is accurate and specific — but never talks down to creators. Say "C# Major" not "the note at 277.18 Hz."</div>
+        <div class="voice-example voice-do" style="margin-top: 12px;">
+          <div class="voice-tag do">Do</div>
+          <div class="voice-text">"Detected: F Minor · 92 BPM"</div>
+        </div>
+        <div class="voice-example voice-dont" style="margin-top: 8px;">
+          <div class="voice-tag dont">Don't</div>
+          <div class="voice-text">"Analysis complete. Musical key identified as F natural minor scale."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Characteristic 2</div>
+        <div class="card-title">Minimal, not cold</div>
+        <div class="card-body">Say less. Every word earns its place. But don't sacrifice warmth — creators are humans, not machines.</div>
+        <div class="voice-example voice-do" style="margin-top: 12px;">
+          <div class="voice-tag do">Do</div>
+          <div class="voice-text">"Nothing playing yet. Hit Listen when you're ready."</div>
+        </div>
+        <div class="voice-example voice-dont" style="margin-top: 8px;">
+          <div class="voice-tag dont">Don't</div>
+          <div class="voice-text">"Error: No audio input detected. Please ensure playback is active."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Characteristic 3</div>
+        <div class="card-title">Confident, not arrogant</div>
+        <div class="card-body">SampleBetter doesn't hedge or over-qualify. When it knows, it says so. When it's uncertain, it says that too — clearly.</div>
+        <div class="voice-example voice-do" style="margin-top: 12px;">
+          <div class="voice-tag do">Do</div>
+          <div class="voice-text">"Low confidence — keep listening for a better read."</div>
+        </div>
+        <div class="voice-example voice-dont" style="margin-top: 8px;">
+          <div class="voice-tag dont">Don't</div>
+          <div class="voice-text">"This might possibly be around Bb Major? More data needed."</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Word list -->
+    <div class="grid-2">
+      <div class="card-sm">
+        <div class="card-label" style="color: var(--success);">Words We Use</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Detect</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Accurate</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Instant</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Real-time</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Simple</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Creator</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Key</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">BPM</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Listen</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(34,197,94,0.2); color: var(--success);">Sample</span>
+        </div>
+      </div>
+      <div class="card-sm">
+        <div class="card-label" style="color: var(--error);">Words We Avoid</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
+          <span class="tag" style="font-size: 11px; border-color: rgba(239,68,68,0.2); color: var(--error);">Revolutionary</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(239,68,68,0.2); color: var(--error);">Game-changing</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(239,68,68,0.2); color: var(--error);">Leverage</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(239,68,68,0.2); color: var(--error);">Synergy</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(239,68,68,0.2); color: var(--error);">Cutting-edge</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(239,68,68,0.2); color: var(--error);">Utilize</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(239,68,68,0.2); color: var(--error);">Error occurred</span>
+          <span class="tag" style="font-size: 11px; border-color: rgba(239,68,68,0.2); color: var(--error);">Please note</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── 09. BRAND KIT ───────────────────────────── -->
+  <section class="section" id="brandkit">
+    <div class="section-header">
+      <span class="section-number">09</span>
+      <h2 class="section-title">Brand Kit</h2>
+    </div>
+    <p class="section-desc">Complete checklist of brand assets to create. Items marked as done exist in the current workspace.</p>
+
+    <div class="sub-header">Logo Assets</div>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-box done">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        Logo — Icon + Wordmark (stacked)
+      </div>
+      <div class="check-item">
+        <div class="check-box done">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        Logo — Horizontal (wide)
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        Logo — Icon only (for favicons)
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        Logo — Wordmark only
+      </div>
+      <div class="check-item">
+        <div class="check-box done">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        App icon (.ico) — Windows
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        Favicon set (16×16, 32×32, 180×180)
+      </div>
+    </div>
+
+    <div class="sub-header">Marketing Assets</div>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-box"></div>
+        OG / Social preview image (1200×630)
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        GitHub repo banner (1280×640)
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        Product screenshot template
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        App Store / distribution listing images
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        Twitter / X profile picture + banner
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        Email signature template
+      </div>
+    </div>
+
+    <div class="sub-header">Documentation Assets</div>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-box done">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        Brand Guidelines (this document)
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        Design tokens (CSS variables / JSON)
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        Figma component library
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        App UI style guide (overlay widget)
+      </div>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="sub-header" style="margin-top: 40px;">Quick Reference Card</div>
+    <div class="card" style="background: var(--surface-2);">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+        <div>
+          <div class="card-label">Primary Color</div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+            <div style="width: 24px; height: 24px; border-radius: 4px; background: #00D4B1; flex-shrink: 0;"></div>
+            <code style="font-size: 12px;">#00D4B1</code>
+          </div>
+        </div>
+        <div>
+          <div class="card-label">Background</div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+            <div style="width: 24px; height: 24px; border-radius: 4px; background: #0C0C0C; border: 1px solid #2E2E2E; flex-shrink: 0;"></div>
+            <code style="font-size: 12px;">#0C0C0C</code>
+          </div>
+        </div>
+        <div>
+          <div class="card-label">Display Font</div>
+          <div style="font-family: var(--font-display); font-size: 15px; font-weight: 600; margin-top: 8px; letter-spacing: -0.02em;">Space Grotesk</div>
+        </div>
+        <div>
+          <div class="card-label">Body Font</div>
+          <div style="font-family: var(--font-body); font-size: 15px; margin-top: 8px;">Inter</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <div style="padding: 40px 64px; text-align: center; border-top: 1px solid var(--border-subtle);">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <rect x="6" y="1" width="4" height="14" fill="#00D4B1" rx="0.5"/>
+        <rect x="1" y="6" width="14" height="4" fill="#00D4B1" rx="0.5"/>
+      </svg>
+      <span style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--text-1);">SampleBetter</span>
+      <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-3); letter-spacing: 0.08em;">BRAND GUIDELINES v1.0</span>
+    </div>
+    <p style="font-size: 12px; color: var(--text-3);">For questions about brand usage, contact the SampleBetter team.</p>
+  </div>
+
+</main>
+</body>
+</html>

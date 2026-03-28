@@ -1,0 +1,22 @@
+# SampleBetter v2.0 — PySide6 Edition dependencies
+
+# UI framework (LGPL — free for commercial use)
+PySide6>=6.5.0
+
+# WASAPI loopback audio (Windows — required for system audio)
+pyaudiowpatch>=0.2.12
+
+# Audio analysis
+librosa>=0.10.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Audio file saving + trim preview playback
+soundfile>=0.12.0
+sounddevice>=0.4.6
+
+# MP3 export (optional — requires ffmpeg in PATH)
+pydub>=0.25.1
+
+# EXE builder
+pyinstaller>=6.0.0

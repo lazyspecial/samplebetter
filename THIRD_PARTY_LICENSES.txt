@@ -1,0 +1,79 @@
+SampleBetter — Third-Party Software Notices
+============================================
+
+SampleBetter uses the following open-source libraries. We are grateful
+to the authors and maintainers of these projects.
+
+
+PySide6 (Qt for Python)
+-----------------------
+License: GNU Lesser General Public License v3.0 (LGPL-3.0)
+Copyright: The Qt Company Ltd.
+URL: https://www.qt.io/qt-for-python
+Note: SampleBetter dynamically links PySide6. You may replace the
+      PySide6 libraries shipped with this application with any
+      compatible version, in accordance with the LGPL.
+
+
+NumPy
+-----
+License: BSD 3-Clause
+Copyright: 2005-2025, NumPy Developers
+URL: https://numpy.org
+Full license: https://github.com/numpy/numpy/blob/main/LICENSE.txt
+
+
+SciPy
+-----
+License: BSD 3-Clause
+Copyright: 2001-2025, SciPy Developers
+URL: https://scipy.org
+Full license: https://github.com/scipy/scipy/blob/main/LICENSE.txt
+
+
+librosa
+-------
+License: ISC License
+Copyright: 2013-2025, Brian McFee et al.
+URL: https://librosa.org
+Full license: https://github.com/librosa/librosa/blob/main/LICENSE.md
+
+
+soundfile (PySoundFile)
+-----------------------
+License: BSD 3-Clause
+Copyright: 2013, Bastian Bechtold
+URL: https://github.com/bastibe/python-soundfile
+Full license: https://github.com/bastibe/python-soundfile/blob/master/LICENSE
+
+
+sounddevice
+-----------
+License: MIT License
+Copyright: 2015, Matthias Geier
+URL: https://python-sounddevice.readthedocs.io
+Full license: https://github.com/spatialaudio/python-sounddevice/blob/master/LICENSE
+
+
+PyAudioWPatch
+-------------
+License: Apache License 2.0
+Copyright: 2022, s0d3s
+URL: https://github.com/s0d3s/PyAudioWPatch
+Full license: https://github.com/s0d3s/PyAudioWPatch/blob/master/LICENSE
+
+
+PortAudio
+---------
+License: MIT License
+Copyright: 1999-2011, Ross Bencina and Phil Burk
+URL: http://www.portaudio.com
+Note: Bundled with sounddevice as a compiled binary.
+
+
+libsndfile
+----------
+License: GNU Lesser General Public License v2.1 (LGPL-2.1)
+Copyright: 1999-2021, Erik de Castro Lopo
+URL: https://github.com/libsndfile/libsndfile
+Note: Bundled with soundfile as a compiled binary. Dynamically linked.

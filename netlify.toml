@@ -1,0 +1,3 @@
+[build]
+  command = "mkdir -p _site && cp marketing/index.html _site/index.html && cp -r legal _site/legal && cp -r assets _site/assets"
+  publish = "_site"

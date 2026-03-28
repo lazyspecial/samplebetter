@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SampleBetter — Screenshot 1: Detecting Key + BPM</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0A0A0A;
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    background: #0A0A0A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    overflow: hidden;
+  }
+
+  /* Subtle grid */
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,177,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,177,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Ambient glow behind app window */
+  .glow {
+    position: absolute;
+    width: 480px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,177,0.07) 0%, transparent 65%);
+    pointer-events: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Left copy panel */
+  .copy {
+    position: relative;
+    z-index: 2;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #00D4B1;
+  }
+  .dot-live {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #00D4B1;
+    box-shadow: 0 0 10px #00D4B1, 0 0 20px rgba(0,212,177,0.4);
+    flex-shrink: 0;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px #00D4B1, 0 0 20px rgba(0,212,177,0.4); }
+    50% { box-shadow: 0 0 16px #00D4B1, 0 0 32px rgba(0,212,177,0.6); }
+  }
+
+  .headline {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+  .headline .accent { color: #00D4B1; }
+
+  .sub {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.65;
+  }
+
+  .result-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .result-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #444;
+    width: 32px;
+  }
+  .result-val {
+    font-size: 28px;
+    font-weight: 700;
+    color: #00D4B1;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0,212,177,0.5);
+  }
+  .result-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 0.06em;
+  }
+
+  /* App window */
+  .app-win {
+    position: relative;
+    z-index: 2;
+    width: 310px;
+    background: #111111;
+    border: 1px solid #252525;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.04),
+      0 32px 80px rgba(0,0,0,0.85),
+      0 0 60px rgba(0,212,177,0.05);
+  }
+
+  /* Title bar */
+  .titlebar {
+    background: #161616;
+    border-bottom: 1px solid #1E1E1E;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tb-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #E0E0E0;
+    letter-spacing: 0.01em;
+  }
+  .tier-pill {
+    background: #1C1C1C;
+    border: 1px solid #2A2A2A;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #555;
+  }
+  .tb-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: #1C1C1C;
+    border: 1px solid #252525;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #444;
+  }
+
+  /* Body */
+  .win-body {
+    padding: 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .card {
+    background: #161616;
+    border: 1px solid rgba(0,212,177,0.18);
+    border-radius: 8px;
+    padding: 13px 13px 11px;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0,212,177,0.04);
+  }
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #3A3A3A;
+    margin-bottom: 5px;
+  }
+  .card-val {
+    font-size: 38px;
+    font-weight: 700;
+    color: #00D4B1;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-shadow: 0 0 24px rgba(0,212,177,0.45);
+  }
+  .card-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #3A3A3A;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Half-tempo toggle */
+  .halftempo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .ht-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #333;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ht-btn {
+    background: #1A1A1A;
+    border: 1px solid #252525;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #444;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Waveform */
+  .waveform {
+    background: #141414;
+    border: 1px solid #1E1E1E;
+    border-radius: 7px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .wbar {
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* VU meter */
+  .vu-meter {
+    background: #141414;
+    border: 1px solid #1E1E1E;
+    border-radius: 6px;
+    height: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .vu-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00A88A 0%, #00D4B1 60%, #80FFE8 100%);
+    border-radius: 6px;
+  }
+
+  /* Detect button */
+  .detect-btn {
+    background: #1C1C1C;
+    border: 1px solid #2A2A2A;
+    border-radius: 8px;
+    padding: 13px;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #00D4B1;
+    border-color: rgba(0,212,177,0.25);
+  }
+
+  .status-bar {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #333;
+    text-align: center;
+    letter-spacing: 0.06em;
+    padding: 2px 0;
+  }
+  .status-bar .live {
+    color: #00D4B1;
+    text-shadow: 0 0 8px rgba(0,212,177,0.6);
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <!-- Left copy -->
+  <div class="copy">
+    <div class="eyebrow"><span class="dot-live"></span>Real-time detection</div>
+    <div class="headline">
+      Instant key<br>&amp; BPM —<br><span class="accent">no guessing.</span>
+    </div>
+    <div class="sub">
+      Drop any sample or play a track.<br>
+      SampleBetter reads the key and tempo<br>
+      in real time so you can flip it faster.
+    </div>
+    <div class="result-row">
+      <div class="result-item">
+        <div class="result-label">Key</div>
+        <div class="result-val">F#</div>
+        <div class="result-sub">minor</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">BPM</div>
+        <div class="result-val">93</div>
+        <div class="result-sub">beats/min</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App window -->
+  <div class="app-win">
+    <div class="titlebar">
+      <div class="tb-left">
+        <span class="wordmark">SampleBetter</span>
+        <span class="tier-pill">FREE 14</span>
+      </div>
+      <div class="tb-controls">
+        <div class="ctrl-btn">—</div>
+        <div class="ctrl-btn">✕</div>
+      </div>
+    </div>
+
+    <div class="win-body">
+      <!-- Detection cards -->
+      <div class="cards">
+        <div class="card">
+          <div class="card-label">Key</div>
+          <div class="card-val">F#</div>
+          <div class="card-sub">minor</div>
+        </div>
+        <div class="card">
+          <div class="card-label">BPM</div>
+          <div class="card-val">93</div>
+          <div class="card-sub">beats/min</div>
+        </div>
+      </div>
+
+      <!-- Half-tempo toggle -->
+      <div class="halftempo">
+        <span class="ht-label">÷2</span>
+        <span class="ht-btn">HALF TEMPO</span>
+      </div>
+
+      <!-- Waveform -->
+      <div class="waveform" id="waveform"></div>
+
+      <!-- VU meter -->
+      <div class="vu-meter"><div class="vu-fill" style="width:68%"></div></div>
+
+      <!-- Detect button -->
+      <div class="detect-btn">STOP DETECTING</div>
+
+      <!-- Status -->
+      <div class="status-bar"><span class="live">●</span> LIVE &nbsp;·&nbsp; Analysing audio…</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function makeWave(id, seed, active) {
+  const el = document.getElementById(id);
+  const n = 38;
+  const w = 282;
+  const gap = 2;
+  const bw = (w - (n-1)*gap) / n;
+  const heights = [];
+  let v = seed;
+  for (let i = 0; i < n; i++) {
+    v = (v * 1664525 + 1013904223) & 0xffffffff;
+    const base = active ? 8 : 4;
+    const range = active ? 34 : 18;
+    heights.push(base + Math.abs(v % range));
+  }
+  // Taper edges
+  const mid = (n-1)/2;
+  el.innerHTML = heights.map((h, i) => {
+    const dist = Math.abs(i - mid) / mid;
+    const opacity = active ? (0.4 + (h/42)*0.6) * (1 - dist*0.45) : (0.15 + (h/22)*0.25) * (1 - dist*0.5);
+    const color = active ? '#00D4B1' : '#2A2A2A';
+    return `<div class="wbar" style="width:${bw.toFixed(1)}px;height:${h}px;background:${color};opacity:${opacity.toFixed(2)}"></div>`;
+  }).join('');
+}
+makeWave('waveform', 42, true);
+</script>
+</body>
+</html>

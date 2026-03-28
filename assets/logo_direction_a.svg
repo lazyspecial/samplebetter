@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" width="340" height="80">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=JetBrains+Mono:wght@400&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Dark background (primary on-dark usage) -->
+  <rect width="340" height="80" fill="#0C0C0C" rx="10"/>
+
+  <!-- Plus Mark — teal #00D4B1, 56×56, centered vertically at y=12 -->
+  <!-- Based on 44×44 brand viewBox scaled ×1.27 -->
+  <g transform="translate(14, 12)">
+    <!-- Vertical bar: x=17→21.6, y=2→2.5, w=10→12.7, h=40→50.9 -->
+    <rect x="21.6" y="2.5"  width="12.7" height="50.9" fill="#00D4B1" rx="1.4"/>
+    <!-- Horizontal bar: x=2→2.5, y=17→21.6, w=40→50.9, h=10→12.7 -->
+    <rect x="2.5"  y="21.6" width="50.9" height="12.7" fill="#00D4B1" rx="1.4"/>
+  </g>
+
+  <!-- Wordmark — Space Grotesk 700, white -->
+  <text
+    x="88"
+    y="41"
+    font-family="'Space Grotesk', sans-serif"
+    font-size="27"
+    font-weight="700"
+    letter-spacing="-0.6"
+    fill="#FFFFFF">SampleBetter</text>
+
+  <!-- Tagline — JetBrains Mono, muted -->
+  <text
+    x="89"
+    y="58"
+    font-family="'JetBrains Mono', monospace"
+    font-size="9.5"
+    letter-spacing="1.6"
+    fill="#5A5A5A">KEY · BPM DETECTOR</text>
+
+</svg>

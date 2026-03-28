@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" width="340" height="80">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=JetBrains+Mono:wght@400&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- No background — transparent for flexible placement -->
+
+  <!-- Plus Mark — teal #00D4B1, 56×56, centered vertically at y=12 -->
+  <g transform="translate(0, 12)">
+    <rect x="21.6" y="2.5"  width="12.7" height="50.9" fill="#00D4B1" rx="1.4"/>
+    <rect x="2.5"  y="21.6" width="50.9" height="12.7" fill="#00D4B1" rx="1.4"/>
+  </g>
+
+  <!-- Wordmark — Space Grotesk 700, white -->
+  <text
+    x="74"
+    y="41"
+    font-family="'Space Grotesk', sans-serif"
+    font-size="27"
+    font-weight="700"
+    letter-spacing="-0.6"
+    fill="#FFFFFF">SampleBetter</text>
+
+  <!-- Tagline — JetBrains Mono, muted -->
+  <text
+    x="75"
+    y="58"
+    font-family="'JetBrains Mono', monospace"
+    font-size="9.5"
+    letter-spacing="1.6"
+    fill="#5A5A5A">KEY · BPM DETECTOR</text>
+
+</svg>
