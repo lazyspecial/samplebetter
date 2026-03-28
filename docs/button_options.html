@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SampleBetter — Button Style Options</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0C0C0C;
+    --s1:       #141414;
+    --s2:       #1C1C1C;
+    --s3:       #252525;
+    --border:   #2E2E2E;
+    --t1:       #FFFFFF;
+    --t2:       #A0A0A0;
+    --t3:       #5A5A5A;
+    --teal:     #00D4B1;
+    --teal-h:   #26D9BB;
+    --teal-dim: #005044;
+    --teal-bg:  #0A1F1C;
+    --error:    #EF4444;
+    --error-bg: #7F1D1D;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--t1);
+    font-family: 'Space Grotesk', sans-serif;
+    padding: 48px 40px;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .page-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--t3);
+    letter-spacing: 0.08em;
+    margin-bottom: 48px;
+  }
+
+  .option-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .option {
+    background: var(--s1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .option-header {
+    padding: 16px 24px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .option-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .option-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--t1);
+  }
+  .option-desc {
+    font-size: 12px;
+    color: var(--t3);
+    margin-left: auto;
+  }
+
+  .option-preview {
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--bg);
+  }
+
+  /* ── OPTION A — Sharp / Zero-radius ─────────────────── */
+  .a-primary {
+    background: var(--teal);
+    color: #0C0C0C;
+    border: 1px solid var(--teal);
+    border-radius: 0;
+    padding: 8px 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 120ms, border-color 120ms;
+  }
+  .a-primary:hover { background: var(--teal-h); border-color: var(--teal-h); }
+
+  .a-danger {
+    background: var(--s2);
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: 0;
+    padding: 8px 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 120ms;
+  }
+  .a-danger:hover { background: #2A1010; }
+
+  .a-default {
+    background: var(--s2);
+    color: var(--t2);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 8px 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 120ms;
+  }
+  .a-default:hover { background: var(--s3); color: var(--t1); }
+
+  .a-ghost {
+    background: transparent;
+    color: var(--t2);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 5px 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 120ms, color 120ms, border-color 120ms;
+  }
+  .a-ghost:hover { border-color: var(--teal); color: var(--teal); }
+  .a-ghost.active { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+
+  /* ── OPTION B — Soft Rounded (4px) ──────────────────── */
+  .b-primary {
+    background: var(--teal);
+    color: #0C0C0C;
+    border: 1px solid var(--teal);
+    border-radius: 4px;
+    padding: 8px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms, box-shadow 150ms;
+  }
+  .b-primary:hover { background: var(--teal-h); box-shadow: 0 2px 12px rgba(0,212,177,0.25); }
+
+  .b-danger {
+    background: var(--s2);
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: 4px;
+    padding: 8px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .b-danger:hover { background: #2A1010; }
+
+  .b-default {
+    background: var(--s2);
+    color: var(--t2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .b-default:hover { background: var(--s3); color: var(--t1); }
+
+  .b-ghost {
+    background: transparent;
+    color: var(--t2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 150ms;
+  }
+  .b-ghost:hover { border-color: var(--teal); color: var(--teal); }
+  .b-ghost.active { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+
+  /* ── OPTION C — Pill (999px radius) ─────────────────── */
+  .c-primary {
+    background: var(--teal);
+    color: #0C0C0C;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms, transform 100ms;
+  }
+  .c-primary:hover { background: var(--teal-h); transform: scale(1.02); }
+
+  .c-danger {
+    background: transparent;
+    color: var(--error);
+    border: 1.5px solid var(--error);
+    border-radius: 999px;
+    padding: 7px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .c-danger:hover { background: rgba(239,68,68,0.1); }
+
+  .c-default {
+    background: var(--s2);
+    color: var(--t2);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .c-default:hover { background: var(--s3); color: var(--t1); }
+
+  .c-ghost {
+    background: transparent;
+    color: var(--t3);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 150ms;
+  }
+  .c-ghost:hover { border-color: var(--teal); color: var(--teal); }
+  .c-ghost.active { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+
+  /* ── OPTION D — Glow (teal shadow on hover) ─────────── */
+  .d-primary {
+    background: var(--teal);
+    color: #0C0C0C;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 0 rgba(0,212,177,0);
+    transition: box-shadow 200ms, background 150ms;
+  }
+  .d-primary:hover {
+    background: var(--teal-h);
+    box-shadow: 0 0 18px rgba(0,212,177,0.45), 0 0 6px rgba(0,212,177,0.25);
+  }
+
+  .d-danger {
+    background: var(--s2);
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: 5px;
+    padding: 8px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: box-shadow 200ms, background 150ms;
+  }
+  .d-danger:hover {
+    background: #1a0808;
+    box-shadow: 0 0 14px rgba(239,68,68,0.35);
+  }
+
+  .d-default {
+    background: var(--s2);
+    color: var(--t2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .d-default:hover { background: var(--s3); color: var(--t1); }
+
+  .d-ghost {
+    background: transparent;
+    color: var(--t2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 200ms;
+  }
+  .d-ghost:hover { border-color: var(--teal); color: var(--teal); box-shadow: 0 0 8px rgba(0,212,177,0.2); }
+  .d-ghost.active { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+
+  /* ── OPTION E — Frosted / Tinted Surface ────────────── */
+  .e-primary {
+    background: rgba(0,212,177,0.15);
+    color: var(--teal);
+    border: 1px solid rgba(0,212,177,0.35);
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms, border-color 150ms;
+  }
+  .e-primary:hover { background: rgba(0,212,177,0.25); border-color: rgba(0,212,177,0.6); }
+
+  .e-danger {
+    background: rgba(239,68,68,0.1);
+    color: var(--error);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .e-danger:hover { background: rgba(239,68,68,0.18); }
+
+  .e-default {
+    background: rgba(255,255,255,0.04);
+    color: var(--t2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .e-default:hover { background: rgba(255,255,255,0.08); color: var(--t1); }
+
+  .e-ghost {
+    background: transparent;
+    color: var(--t3);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 150ms;
+  }
+  .e-ghost:hover { border-color: rgba(0,212,177,0.35); color: var(--teal); background: rgba(0,212,177,0.06); }
+  .e-ghost.active { background: rgba(0,212,177,0.12); border-color: rgba(0,212,177,0.4); color: var(--teal); }
+
+  .badge-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--t3);
+    background: var(--s2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 7px;
+  }
+
+  .divider { width: 1px; height: 28px; background: var(--border); margin: 0 4px; }
+</style>
+</head>
+<body>
+
+<h1>SampleBetter — Button Options</h1>
+<p class="page-sub">Hover each button to preview states · Pick a style and tell me</p>
+
+<div class="option-grid">
+
+  <!-- ── A: Sharp ─────────────────────────────── -->
+  <div class="option">
+    <div class="option-header">
+      <span class="option-label">Option A</span>
+      <span class="option-name">Sharp &amp; Technical</span>
+      <span class="option-desc">Zero radius · uppercase mono feel · developer tool energy</span>
+    </div>
+    <div class="option-preview">
+      <button class="a-primary">▶ Listen</button>
+      <button class="a-danger">● Record</button>
+      <button class="a-default">■ Stop</button>
+      <div class="divider"></div>
+      <button class="a-ghost active">MP3</button>
+      <button class="a-ghost">WAV</button>
+    </div>
+  </div>
+
+  <!-- ── B: Soft Rounded ──────────────────────── -->
+  <div class="option">
+    <div class="option-header">
+      <span class="option-label">Option B</span>
+      <span class="option-name">Soft Rounded</span>
+      <span class="option-desc">4px radius · subtle hover shadow · modern SaaS feel</span>
+    </div>
+    <div class="option-preview">
+      <button class="b-primary">▶ Listen</button>
+      <button class="b-danger">● Record</button>
+      <button class="b-default">■ Stop</button>
+      <div class="divider"></div>
+      <button class="b-ghost active">MP3</button>
+      <button class="b-ghost">WAV</button>
+    </div>
+  </div>
+
+  <!-- ── C: Pill ───────────────────────────────── -->
+  <div class="option">
+    <div class="option-header">
+      <span class="option-label">Option C</span>
+      <span class="option-name">Pill / Capsule</span>
+      <span class="option-desc">Full radius · slight scale on hover · premium &amp; polished</span>
+    </div>
+    <div class="option-preview">
+      <button class="c-primary">▶ Listen</button>
+      <button class="c-danger">● Record</button>
+      <button class="c-default">■ Stop</button>
+      <div class="divider"></div>
+      <button class="c-ghost active">MP3</button>
+      <button class="c-ghost">WAV</button>
+    </div>
+  </div>
+
+  <!-- ── D: Glow ───────────────────────────────── -->
+  <div class="option">
+    <div class="option-header">
+      <span class="option-label">Option D</span>
+      <span class="option-name">Glow</span>
+      <span class="option-desc">5px radius · teal glow shadow on hover · dark-mode signature</span>
+    </div>
+    <div class="option-preview">
+      <button class="d-primary">▶ Listen</button>
+      <button class="d-danger">● Record</button>
+      <button class="d-default">■ Stop</button>
+      <div class="divider"></div>
+      <button class="d-ghost active">MP3</button>
+      <button class="d-ghost">WAV</button>
+    </div>
+  </div>
+
+  <!-- ── E: Frosted ────────────────────────────── -->
+  <div class="option">
+    <div class="option-header">
+      <span class="option-label">Option E</span>
+      <span class="option-name">Frosted / Tinted</span>
+      <span class="option-desc">6px radius · semi-transparent tinted fills · glassmorphism-lite</span>
+    </div>
+    <div class="option-preview">
+      <button class="e-primary">▶ Listen</button>
+      <button class="e-danger">● Record</button>
+      <button class="e-default">■ Stop</button>
+      <div class="divider"></div>
+      <button class="e-ghost active">MP3</button>
+      <button class="e-ghost">WAV</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SampleBetter — Marketing Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal: #00D4B1;
+    --teal-dim: rgba(0,212,177,0.15);
+    --teal-border: rgba(0,212,177,0.35);
+    --bg: #0C0C0C;
+    --surface: #141414;
+    --surface2: #1A1A1A;
+    --border: rgba(255,255,255,0.08);
+    --text1: #F0F0F0;
+    --text2: #A0A0A0;
+    --text3: #606060;
+    --green: #22C55E;
+    --green-dim: rgba(34,197,94,0.12);
+    --red: #EF4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text1);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--teal);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; color: #0C0C0C;
+    flex-shrink: 0;
+  }
+  .logo-text { font-weight: 700; font-size: 18px; color: var(--text1); }
+  .logo-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--teal); letter-spacing: 0.1em; margin-top: 1px; }
+  .header-stats {
+    display: flex; gap: 24px; align-items: center;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 22px; font-weight: 700; color: var(--teal);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stat-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text3);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* ── Layout ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 32px 80px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* ── Sidebar Nav ── */
+  nav {
+    position: sticky;
+    top: 82px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text2);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  nav a:hover { background: var(--surface2); color: var(--text1); }
+  nav a.active { background: var(--teal-dim); color: var(--teal); }
+  nav a .nav-icon { font-size: 15px; flex-shrink: 0; }
+  nav a .nav-prog {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+  nav a.active .nav-prog { color: var(--teal); }
+  .nav-divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+  /* ── Sections ── */
+  .sections { display: flex; flex-direction: column; gap: 28px; }
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-icon { font-size: 20px; }
+  .section-title { font-size: 16px; font-weight: 600; color: var(--text1); }
+  .section-desc { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .section-progress {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-bar {
+    width: 80px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    min-width: 36px;
+    text-align: right;
+  }
+  .section-body { padding: 6px 0; }
+  .section-body.collapsed { display: none; }
+
+  /* ── Check Items ── */
+  .group-label {
+    padding: 12px 22px 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 22px;
+    transition: background 0.15s;
+    border-radius: 0;
+    cursor: pointer;
+  }
+  .check-item:hover { background: var(--surface2); }
+  .check-item.done { opacity: 0.55; }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .check-item.done .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .check-tick {
+    display: none;
+    color: #0C0C0C;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .check-item.done .check-tick { display: block; }
+  .check-content { flex: 1; }
+  .check-label {
+    font-size: 13.5px;
+    color: var(--text1);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .check-item.done .check-label {
+    text-decoration: line-through;
+    color: var(--text3);
+  }
+  .check-note {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .check-item.done .check-note { color: var(--text3); }
+  .check-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .tag-free { background: rgba(255,255,255,0.06); color: var(--text3); }
+  .tag-paid { background: rgba(0,212,177,0.1); color: var(--teal); }
+  .tag-urgent { background: rgba(239,68,68,0.1); color: var(--red); }
+  .tag-day { background: rgba(255,255,255,0.06); color: var(--text2); }
+
+  .section-all-done {
+    display: none;
+    margin: 12px 22px;
+    padding: 10px 14px;
+    background: var(--green-dim);
+    border: 1px solid rgba(34,197,94,0.25);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--green);
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* ── Copy blocks ── */
+  .copy-block {
+    margin: 4px 22px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+    position: relative;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text3);
+    padding: 3px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+  /* ── Competitor Table ── */
+  .comp-table {
+    margin: 8px 22px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 12.5px;
+  }
+  .comp-table table { width: 100%; border-collapse: collapse; }
+  .comp-table th {
+    background: var(--surface2);
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text3);
+    border-bottom: 1px solid var(--border);
+  }
+  .comp-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: top;
+  }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr.highlight td { background: var(--teal-dim); color: var(--text1); }
+  .comp-table tr.highlight td:first-child { color: var(--teal); font-weight: 600; }
+  .win { color: var(--green); }
+  .lose { color: var(--red); }
+  .neutral { color: var(--text3); }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    main { grid-template-columns: 1fr; }
+    nav { position: static; }
+    header { padding: 16px 20px; }
+    .header-stats { gap: 16px; }
+    main { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">+</div>
+    <div>
+      <div class="logo-text">SampleBetter</div>
+      <div class="logo-sub">MARKETING HUB</div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="stat">
+      <div class="stat-num" id="total-done">0</div>
+      <div class="stat-label">Completed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="total-pct">0%</div>
+      <div class="stat-label">Overall</div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">Reset All</button>
+  </div>
+</header>
+
+<main>
+  <nav id="sidebar">
+    <a onclick="scrollTo('launch')" class="active">
+      <span class="nav-icon">🚀</span> Launch Checklist
+      <span class="nav-prog" id="nav-launch">0/0</span>
+    </a>
+    <a onclick="scrollTo('competitors')">
+      <span class="nav-icon">🔍</span> Competitor Research
+      <span class="nav-prog" id="nav-competitors">0/0</span>
+    </a>
+    <a onclick="scrollTo('email')">
+      <span class="nav-icon">📧</span> Email Sequence
+      <span class="nav-prog" id="nav-email">0/0</span>
+    </a>
+    <a onclick="scrollTo('reddit')">
+      <span class="nav-icon">💬</span> Reddit Posts
+      <span class="nav-prog" id="nav-reddit">0/0</span>
+    </a>
+    <a onclick="scrollTo('social')">
+      <span class="nav-icon">📱</span> Social Media
+      <span class="nav-prog" id="nav-social">0/0</span>
+    </a>
+    <a onclick="scrollTo('ads')">
+      <span class="nav-icon">📣</span> Facebook Ads
+      <span class="nav-prog" id="nav-ads">0/0</span>
+    </a>
+  </nav>
+
+  <div class="sections">
+
+    <!-- ══ LAUNCH CHECKLIST ══ -->
+    <div class="section" id="section-launch">
+      <div class="section-header" onclick="toggleSection('launch')">
+        <span class="section-icon">🚀</span>
+        <div>
+          <div class="section-title">Launch Checklist</div>
+          <div class="section-desc">Everything needed before going live</div>
+        </div>
+        <div class="section-progress">
+          <div class="progress-bar"><div class="progress-fill" id="prog-launch"></div></div>
+          <div class="progress-text" id="pct-launch">0%</div>
+        </div>
+      </div>
+      <div class="section-body" id="body-launch">
+        <div class="group-label">Business & Legal</div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">File Wisconsin LLC at wdfi.org</div>
+            <div class="check-note">$130 one-time fee. Takes 5–10 business days online. Annual report $25/yr.</div>
+            <span class="check-tag tag-urgent">urgent</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Get EIN from irs.gov (free, instant)</div>
+            <div class="check-note">Apply online at irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Open business bank account (separate from personal)</div>
+            <div class="check-note">Required once LLC is active to maintain liability protection.</div>
+          </div>
+        </div>
+        <div class="group-label">Product & Code</div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-4">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Run full QA checklist on clean Windows machine</div>
+            <div class="check-note">60+ item checklist in QA_CHECKLIST.md — install, audio, freemium, license, recording.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-5">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Run QA checklist on macOS</div>
+            <div class="check-note">Test .dmg install, audio capture, and all Pro features on Mac.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-6">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Build Windows installer (.exe) with Inno Setup</div>
+            <div class="check-note">Run installer/build_installer.bat → generates SampleBetter_Setup.exe</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-7">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Build macOS DMG with build_mac.sh</div>
+            <div class="check-note">Produces SampleBetter.dmg via create-dmg or hdiutil fallback.</div>
+          </div>
+        </div>
+        <div class="group-label">Gumroad & Payments</div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-8">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Gumroad account & product</div>
+            <div class="check-note">Follow marketing/GUMROAD_SETUP.md — set price $29.99, max 2 license uses, enable key generation.</div>
+            <span class="check-tag tag-free">free to set up</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-9">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">GUMROAD_PERMALINK is set — confirm product is live</div>
+            <div class="check-note">GUMROAD_PERMALINK = "samplebetter" is already set. Product URL: https://samplebetter.gumroad.com/l/samplebetter</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-10">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Upload Windows + macOS installers to Gumroad product</div>
+            <div class="check-note">Attach both files as digital downloads to the $29.99 Pro product.</div>
+          </div>
+        </div>
+        <div class="group-label">Website & Domain</div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-11">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Register getsamplebetter.com (or .io)</div>
+            <div class="check-note">Namecheap ~$10/yr. Must match UPDATE_CHECK_URL in the code.</div>
+            <span class="check-tag tag-paid">~$10</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-12">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Deploy marketing/index.html to GitHub Pages or Netlify</div>
+            <div class="check-note">Both are free. Connect domain → publish. Update Gumroad CTA button URL.</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-13">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Host latest_version.txt at getsamplebetter.com/latest_version.txt</div>
+            <div class="check-note">File contains just the version string, e.g. "2.0.0". Auto-updater polls this.</div>
+          </div>
+        </div>
+        <div class="group-label">Social & Email</div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-14">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create @samplebetter accounts: Twitter/X, Instagram, TikTok</div>
+            <div class="check-note">Use bio copy from marketing/SOCIAL_MEDIA.md. Link to getsamplebetter.com in all bios.</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="launch-15">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Set up Kit (ConvertKit) free account for email list</div>
+            <div class="check-note">Free up to 10k subs. Import email sequence from marketing/EMAIL_SEQUENCE.md.</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="section-all-done" id="done-launch">🎉 Launch checklist complete — you're ready to ship!</div>
+      </div>
+    </div>
+
+    <!-- ══ COMPETITOR RESEARCH ══ -->
+    <div class="section" id="section-competitors">
+      <div class="section-header" onclick="toggleSection('competitors')">
+        <span class="section-icon">🔍</span>
+        <div>
+          <div class="section-title">Competitor Research</div>
+          <div class="section-desc">Know your edge before every conversation</div>
+        </div>
+        <div class="section-progress">
+          <div class="progress-bar"><div class="progress-fill" id="prog-competitors"></div></div>
+          <div class="progress-text" id="pct-competitors">0%</div>
+        </div>
+      </div>
+      <div class="section-body collapsed" id="body-competitors">
+        <div class="comp-table">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Price</th><th>Real-Time</th><th>Windows</th><th>macOS</th><th>Gap vs SampleBetter</th></tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td>SampleBetter</td>
+                <td>$29.99 one-time</td>
+                <td class="win">✓ WASAPI</td>
+                <td class="win">✓</td>
+                <td class="win">✓</td>
+                <td class="win">Only affordable Windows real-time option</td>
+              </tr>
+              <tr>
+                <td>Mixed In Key Live</td>
+                <td>$39 one-time</td>
+                <td class="win">✓</td>
+                <td class="lose">✗ macOS only</td>
+                <td class="win">✓</td>
+                <td class="win">No Windows — huge gap</td>
+              </tr>
+              <tr>
+                <td>KeyFinder</td>
+                <td>Free</td>
+                <td class="lose">✗ files only</td>
+                <td class="win">✓</td>
+                <td class="win">✓</td>
+                <td class="win">No real-time, no BPM</td>
+              </tr>
+              <tr>
+                <td>DJ software built-ins</td>
+                <td>Bundled</td>
+                <td class="neutral">Partial</td>
+                <td class="win">✓</td>
+                <td class="win">✓</td>
+                <td class="win">~39% accuracy, no standalone</td>
+              </tr>
+              <tr>
+                <td>Tunebat / BPMKeyFinder</td>
+                <td>Free/Sub</td>
+                <td class="lose">✗ web only</td>
+                <td class="neutral">Browser</td>
+                <td class="neutral">Browser</td>
+                <td class="win">No offline, no real-time</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="group-label">Your Key Talking Points</div>
+        <div class="check-item" onclick="toggle(this)" data-id="comp-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Memorize the Windows gap positioning</div>
+            <div class="check-note">"The only affordable real-time key + BPM detector for Windows. Mixed In Key is $39 and macOS-only."</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="comp-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Prepare response to "why not just use Mixed In Key?"</div>
+            <div class="check-note">"Mixed In Key Live doesn't support Windows. If you're on PC, SampleBetter is your only real-time option."</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="comp-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Monitor Mixed In Key pricing for changes</div>
+            <div class="check-note">Check their site quarterly. If they drop price or add Windows, update competitive positioning.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="comp-4">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Read full competitive analysis in marketing/COMPETITIVE_ANALYSIS.md</div>
+            <div class="check-note">Full breakdown with battle cards and objection responses.</div>
+          </div>
+        </div>
+        <div class="section-all-done" id="done-competitors">✓ Competitive positioning locked in!</div>
+      </div>
+    </div>
+
+    <!-- ══ EMAIL SEQUENCE ══ -->
+    <div class="section" id="section-email">
+      <div class="section-header" onclick="toggleSection('email')">
+        <span class="section-icon">📧</span>
+        <div>
+          <div class="section-title">Email Sequence</div>
+          <div class="section-desc">5-email nurture flow — Day 0, 2, 4, 7 + purchase confirm</div>
+        </div>
+        <div class="section-progress">
+          <div class="progress-bar"><div class="progress-fill" id="prog-email"></div></div>
+          <div class="progress-text" id="pct-email">0%</div>
+        </div>
+      </div>
+      <div class="section-body collapsed" id="body-email">
+        <div class="group-label">Setup</div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-setup-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Kit (ConvertKit) account at kit.com</div>
+            <div class="check-note">Free up to 10,000 subscribers. No credit card needed to start.</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-setup-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Add email sign-up form to marketing/index.html</div>
+            <div class="check-note">Use Kit's embed form. Place in hero and footer sections.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-setup-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create sequence in Kit Automations — 5 emails, correct delays</div>
+            <div class="check-note">Day 0 (immediate), Day 2, Day 4, Day 7, Purchase confirmation (Gumroad webhook).</div>
+          </div>
+        </div>
+        <div class="group-label">Email 1 — Day 0: Welcome + Download</div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Set up Email 1: "Your free SampleBetter download is here"</div>
+            <div class="check-note">Subject: "Your free SampleBetter download is here 🎹" — Send immediately on sign-up. Link to Gumroad free download page.</div>
+            <span class="check-tag tag-day">Day 0</span>
+          </div>
+        </div>
+        <div class="group-label">Email 2 — Day 2: Tip (The Lock Trick)</div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Set up Email 2: "The trick producers use to lock samples instantly"</div>
+            <div class="check-note">Subject: "The trick producers use to lock samples instantly" — Tips-based value email, subtle Pro CTA.</div>
+            <span class="check-tag tag-day">Day 2</span>
+          </div>
+        </div>
+        <div class="group-label">Email 3 — Day 4: Usage Nudge</div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Set up Email 3: "You've used X of 15 free detections"</div>
+            <div class="check-note">Subject: "Running low on free detections?" — Usage urgency + upgrade CTA with $29.99 price anchor.</div>
+            <span class="check-tag tag-day">Day 4</span>
+          </div>
+        </div>
+        <div class="group-label">Email 4 — Day 7: Last Call</div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-4">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Set up Email 4: "Last thing, then I'll leave you alone"</div>
+            <div class="check-note">Subject: "Last thing, then I'll leave you alone" — Honest tone, 30-day refund guarantee, one-time price anchor vs. subscription.</div>
+            <span class="check-tag tag-day">Day 7</span>
+          </div>
+        </div>
+        <div class="group-label">Email 5 — Purchase Confirmation</div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-5">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Set up Gumroad receipt email + Kit purchase confirmation</div>
+            <div class="check-note">Triggered by purchase. Thank you note, activation instructions (Help → Activate License), support email.</div>
+            <span class="check-tag tag-day">On purchase</span>
+          </div>
+        </div>
+        <div class="group-label">Test & Verify</div>
+        <div class="check-item" onclick="toggle(this)" data-id="email-test">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Send test sequence to your own email and verify all 5 arrive correctly</div>
+            <div class="check-note">Check formatting, links, timing delays, and that Gumroad link works in Email 1.</div>
+          </div>
+        </div>
+        <div class="section-all-done" id="done-email">📧 Email sequence live and tested!</div>
+      </div>
+    </div>
+
+    <!-- ══ REDDIT POSTS ══ -->
+    <div class="section" id="section-reddit">
+      <div class="section-header" onclick="toggleSection('reddit')">
+        <span class="section-icon">💬</span>
+        <div>
+          <div class="section-title">Reddit Launch Posts</div>
+          <div class="section-desc">5 subreddits — space posts 2–3 days apart</div>
+        </div>
+        <div class="section-progress">
+          <div class="progress-bar"><div class="progress-fill" id="prog-reddit"></div></div>
+          <div class="progress-text" id="pct-reddit">0%</div>
+        </div>
+      </div>
+      <div class="section-body collapsed" id="body-reddit">
+        <div class="group-label">Before You Post — Rules</div>
+        <div class="check-item" onclick="toggle(this)" data-id="reddit-rules-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Have a screenshot ready (app running with a real detection)</div>
+            <div class="check-note">Include this in every post. Posts with screenshots get 3–5x more engagement.</div>
+            <span class="check-tag tag-urgent">do first</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="reddit-rules-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Commit to responding to every comment within 2 hours of posting</div>
+            <div class="check-note">Early engagement boosts post visibility significantly on Reddit.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="reddit-rules-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Read each subreddit's rules before posting — no price in title</div>
+            <div class="check-note">r/WeAreTheMusicMakers and r/edmproduction are strict. Lead with value, not sales.</div>
+          </div>
+        </div>
+        <div class="group-label">The 5 Posts (space 2–3 days apart)</div>
+        <div class="check-item" onclick="toggle(this)" data-id="reddit-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post to r/edmproduction</div>
+            <div class="check-note">Angle: "I built a tool that detects key + BPM from any audio playing on your PC in real time." Value-first, include screenshot.</div>
+            <span class="check-tag tag-day">Day 1</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="reddit-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post to r/WeAreTheMusicMakers</div>
+            <div class="check-note">Angle: Gear/tool share. Broader music production audience. Emphasize "no Mixed In Key on Windows" problem you solved.</div>
+            <span class="check-tag tag-day">Day 3</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="reddit-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post to r/FL_Studio</div>
+            <div class="check-note">Angle: FL-specific workflow — detects key of any sample/loop playing in FL without leaving your DAW.</div>
+            <span class="check-tag tag-day">Day 6</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="reddit-4">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post to r/ableton</div>
+            <div class="check-note">Angle: Ableton workflow — detects key of samples in real time, no manual checking needed.</div>
+            <span class="check-tag tag-day">Day 9</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="reddit-5">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post to r/DJs</div>
+            <div class="check-note">Angle: Prep tool — identify key of tracks you're considering mixing before you buy/download them.</div>
+            <span class="check-tag tag-day">Day 12</span>
+          </div>
+        </div>
+        <div class="group-label">Copy from marketing/REDDIT_POSTS.md for full post text</div>
+        <div class="section-all-done" id="done-reddit">💬 All 5 Reddit posts published!</div>
+      </div>
+    </div>
+
+    <!-- ══ SOCIAL MEDIA ══ -->
+    <div class="section" id="section-social">
+      <div class="section-header" onclick="toggleSection('social')">
+        <span class="section-icon">📱</span>
+        <div>
+          <div class="section-title">Social Media</div>
+          <div class="section-desc">Twitter/X, Instagram, TikTok — 2-week posting schedule</div>
+        </div>
+        <div class="section-progress">
+          <div class="progress-bar"><div class="progress-fill" id="prog-social"></div></div>
+          <div class="progress-text" id="pct-social">0%</div>
+        </div>
+      </div>
+      <div class="section-body collapsed" id="body-social">
+        <div class="group-label">Account Setup</div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-setup-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Twitter/X @samplebetter</div>
+            <div class="check-note">Bio: "Real-time key + BPM detector for music producers & DJs. Windows & Mac. Free trial → getsamplebetter.com"</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-setup-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Instagram @samplebetter</div>
+            <div class="check-note">Bio: "🎹 Key + BPM detector — live, from any audio | Windows & Mac | Free trial in bio | For producers & DJs"</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-setup-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create TikTok @samplebetter</div>
+            <div class="check-note">Bio: "Real-time key & BPM detector 🎹 Free trial at getsamplebetter.com". Start with 3 scripted videos from SOCIAL_MEDIA.md.</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="group-label">Week 1 — Twitter/X Posts (6 ready to copy)</div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tw-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post: Launch announcement tweet</div>
+            <div class="check-note">"Just launched SampleBetter — real-time key + BPM detection for producers on Windows. No subscription, no file uploads, just instant detection from any audio playing on your PC. Free trial at [link]"</div>
+            <span class="check-tag tag-day">Day 1</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tw-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post: The Windows gap tweet</div>
+            <div class="check-note">"Mixed In Key is great but macOS only. If you're on Windows and want real-time key detection, there was nothing. So I built it."</div>
+            <span class="check-tag tag-day">Day 2</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tw-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post: Workflow tip tweet</div>
+            <div class="check-note">"Producer tip: Before you pitch that sample, run it through SampleBetter. Know the key before you spend 20 min building the wrong chord progression."</div>
+            <span class="check-tag tag-day">Day 4</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tw-4">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post: Screen recording demo tweet</div>
+            <div class="check-note">Record a 15-second screen capture of app detecting in real time. Tweet: "15 seconds to know the key of anything playing on your PC."</div>
+            <span class="check-tag tag-day">Day 5</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tw-5">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post: Price anchor tweet</div>
+            <div class="check-note">"Most key detection tools are $39+/yr subscriptions. SampleBetter is $29.99. Once. Forever."</div>
+            <span class="check-tag tag-day">Day 7</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tw-6">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post: Behind the build tweet thread</div>
+            <div class="check-note">Thread about building real-time WASAPI audio capture + key detection. Developers love build stories — cross-audience reach.</div>
+            <span class="check-tag tag-day">Day 10</span>
+          </div>
+        </div>
+        <div class="group-label">Instagram Posts (4 ready)</div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-ig-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post IG: App screenshot with caption + hashtags</div>
+            <div class="check-note">Caption from SOCIAL_MEDIA.md Post 1. Hashtags: #MusicProduction #BeatMaker #KeyDetector #SampleBetter #ProducerTips</div>
+            <span class="check-tag tag-day">Day 1</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-ig-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post IG: "The problem I solved" graphic</div>
+            <div class="check-note">Dark background, teal text. "Mixed In Key = macOS only. Windows producers = nothing. Until now." Simple, shareable.</div>
+            <span class="check-tag tag-day">Day 4</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-ig-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post IG Reel: 30-second screen recording demo</div>
+            <div class="check-note">Music playing → SampleBetter detecting → key + BPM shown. Overlay text: "Never guess a key again." Add trending audio.</div>
+            <span class="check-tag tag-day">Day 7</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-ig-4">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Post IG: "$29.99 one-time" price graphic</div>
+            <div class="check-note">Dark card with teal accents. "No subscription. No monthly fees. Own it forever." Link in bio.</div>
+            <span class="check-tag tag-day">Day 11</span>
+          </div>
+        </div>
+        <div class="group-label">TikTok Videos (3 scripted)</div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tt-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Film TikTok 1: "The one Windows producers have been waiting for"</div>
+            <div class="check-note">0–3s: Hook. 3–12s: Demo. 12–20s: Competitor gap. 20–30s: CTA. Full script in SOCIAL_MEDIA.md.</div>
+            <span class="check-tag tag-day">Day 2</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tt-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Film TikTok 2: "POV: You finally stop guessing keys"</div>
+            <div class="check-note">Quick cuts of workflow with app detecting BPM/key in real time. Relatable producer angle.</div>
+            <span class="check-tag tag-day">Day 6</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="social-tt-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Film TikTok 3: "Free vs Pro — what's actually different"</div>
+            <div class="check-note">Walk through free tier (15 detections/day) vs Pro (unlimited + recording + mini-bar). Transparent pricing angle.</div>
+            <span class="check-tag tag-day">Day 10</span>
+          </div>
+        </div>
+        <div class="section-all-done" id="done-social">📱 2-week social schedule complete!</div>
+      </div>
+    </div>
+
+    <!-- ══ FACEBOOK ADS ══ -->
+    <div class="section" id="section-ads">
+      <div class="section-header" onclick="toggleSection('ads')">
+        <span class="section-icon">📣</span>
+        <div>
+          <div class="section-title">Facebook / Instagram Ads</div>
+          <div class="section-desc">$5/day testing budget → scale what works</div>
+        </div>
+        <div class="section-progress">
+          <div class="progress-bar"><div class="progress-fill" id="prog-ads"></div></div>
+          <div class="progress-text" id="pct-ads">0%</div>
+        </div>
+      </div>
+      <div class="section-body collapsed" id="body-ads">
+        <div class="group-label">One-Time Setup</div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-setup-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Facebook Business Manager account at business.facebook.com</div>
+            <div class="check-note">Free. Keeps ads separate from personal profile. Required for ad account + Pixel.</div>
+            <span class="check-tag tag-free">free</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-setup-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Meta Pixel and add to marketing/index.html</div>
+            <div class="check-note">Events Manager → Connect Data Sources → Web → copy Pixel ID → paste into &lt;head&gt; of index.html. Enables retargeting later.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-setup-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Add payment method to ad account</div>
+            <div class="check-note">Settings → Billing → Add payment method. Ads won't run without this.</div>
+          </div>
+        </div>
+        <div class="group-label">Audiences (create before running ads)</div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-aud-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Audience 1: Music Producers (18–34, Windows)</div>
+            <div class="check-note">Interests: FL Studio, Ableton, Logic Pro, BeatMaker, Music Production, SoundCloud. Platform: Windows (target via ad copy, not FB setting). Budget: $5/day.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-aud-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Audience 2: DJs (20–40)</div>
+            <div class="check-note">Interests: DJing, Serato DJ, Rekordbox, DJ Controller, Music Mixing, Beatport. Budget: $5/day.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-aud-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Audience 3: Lookalike (after 100+ Pixel visitors)</div>
+            <div class="check-note">Audiences → Create → Lookalike → Source: website visitors. Wait until you have 100+ visitors first for accuracy.</div>
+          </div>
+        </div>
+        <div class="group-label">Ad Creatives — run 2–3 at a time, pause lowest CTR after 3 days</div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-ad-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Ad 1: Free angle — "Detect key + BPM for free"</div>
+            <div class="check-note">Headline: "Detect Key + BPM From Any Audio — Free" | Body: "No file uploads. No subscriptions. SampleBetter detects in real time from any audio playing on your PC." | CTA: Download Free</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-ad-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Ad 2: Pain point — "Stop guessing keys"</div>
+            <div class="check-note">Headline: "Stop Guessing Keys. Start Knowing." | Body: "SampleBetter shows you the key and BPM of any track in real time — while it plays. Windows + Mac." | CTA: Try Free</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-ad-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Ad 3: Windows-specific — "Finally, for Windows"</div>
+            <div class="check-note">Headline: "Real-Time Key Detection — Finally for Windows" | Body: "Mixed In Key is macOS-only. SampleBetter brings real-time key + BPM detection to Windows producers. $29.99, one time." | CTA: Get SampleBetter</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-ad-4">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create Ad 4: Retargeting — "You checked it out…"</div>
+            <div class="check-note">Headline: "You Checked Out SampleBetter. Here's the Nudge." | Body: "15 free detections/day. Upgrade to Pro for $29.99 — unlimited detections, recording, floating mini-bar. 30-day refund, no questions." | CTA: Upgrade to Pro</div>
+          </div>
+        </div>
+        <div class="group-label">Budget & Scaling</div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-budget-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Start: $5/day per ad set, test 3 ads simultaneously</div>
+            <div class="check-note">Week 1: 3 ad sets × $5 = $15/day. Wait 3 days minimum before making changes — need data.</div>
+            <span class="check-tag tag-paid">$15/day start</span>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-budget-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">After day 3: Pause ads with CTR below 1%, double budget on winners</div>
+            <div class="check-note">Good CTR for this niche: 1.5–3%. CPC target: under $0.75. ROAS target: 3x (need $90+ revenue per $30 ad spend).</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-budget-3">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Scale: Once ROAS > 3x, increase winning ad budget by 20% every 3 days</div>
+            <div class="check-note">Never increase by more than 20–30% at once — larger jumps reset FB's learning phase and hurt performance.</div>
+          </div>
+        </div>
+        <div class="group-label">Ad Visuals</div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-visual-1">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create ad image in Canva: 1080×1080px (Feed), 1080×1920px (Stories/Reels)</div>
+            <div class="check-note">Colors: bg #0C0C0C, accent #00D4B1, text #F0F0F0. Font: Space Grotesk Bold for headline. App screenshot + bold 1-line hook overlay.</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggle(this)" data-id="ads-visual-2">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-label">Create 15-second video ad from screen recording</div>
+            <div class="check-note">Record app detecting in real time. Add text overlay: "Key: F Minor. BPM: 140. Instant." No audio needed — 85% of FB video ads are watched muted.</div>
+          </div>
+        </div>
+        <div class="section-all-done" id="done-ads">📣 Ad campaigns live and optimizing!</div>
+      </div>
+    </div>
+
+  </div><!-- /sections -->
+</main>
+
+<script>
+  const STORAGE_KEY = 'samplebetter_marketing_hub';
+
+  // ── Load state ──────────────────────────────────────────────
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch(e) { return {}; }
+  }
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // ── Toggle a single item ────────────────────────────────────
+  function toggle(el) {
+    const id = el.dataset.id;
+    const state = loadState();
+    const done = !el.classList.contains('done');
+    if (done) {
+      el.classList.add('done');
+      state[id] = true;
+    } else {
+      el.classList.remove('done');
+      delete state[id];
+    }
+    saveState(state);
+    updateAll();
+  }
+
+  // ── Toggle section collapse ─────────────────────────────────
+  function toggleSection(name) {
+    const body = document.getElementById('body-' + name);
+    body.classList.toggle('collapsed');
+  }
+
+  // ── Update progress for one section ────────────────────────
+  function updateSection(name) {
+    const body = document.getElementById('body-' + name);
+    const items = body.querySelectorAll('.check-item');
+    const done = body.querySelectorAll('.check-item.done');
+    const total = items.length;
+    const n = done.length;
+    const pct = total === 0 ? 0 : Math.round((n / total) * 100);
+
+    document.getElementById('prog-' + name).style.width = pct + '%';
+    document.getElementById('pct-' + name).textContent = pct + '%';
+    document.getElementById('nav-' + name).textContent = n + '/' + total;
+
+    const allDone = document.getElementById('done-' + name);
+    if (allDone) allDone.style.display = (n === total && total > 0) ? 'block' : 'none';
+
+    return { n, total };
+  }
+
+  // ── Update everything ────────────────────────────────────────
+  function updateAll() {
+    const sections = ['launch','competitors','email','reddit','social','ads'];
+    let totalDone = 0, totalAll = 0;
+    sections.forEach(s => {
+      const { n, total } = updateSection(s);
+      totalDone += n;
+      totalAll += total;
+    });
+    document.getElementById('total-done').textContent = totalDone;
+    document.getElementById('total-pct').textContent =
+      totalAll === 0 ? '0%' : Math.round((totalDone / totalAll) * 100) + '%';
+  }
+
+  // ── Scroll to section ────────────────────────────────────────
+  function scrollTo(name) {
+    document.getElementById('section-' + name).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const body = document.getElementById('body-' + name);
+    if (body.classList.contains('collapsed')) body.classList.remove('collapsed');
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    const links = document.querySelectorAll('nav a');
+    const names = ['launch','competitors','email','reddit','social','ads'];
+    links[names.indexOf(name)].classList.add('active');
+  }
+
+  // ── Reset all ────────────────────────────────────────────────
+  function resetAll() {
+    if (!confirm('Reset all checkmarks?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('.check-item').forEach(el => el.classList.remove('done'));
+    updateAll();
+  }
+
+  // ── Copy button ──────────────────────────────────────────────
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const text = btn.previousSibling?.textContent || '';
+      navigator.clipboard.writeText(text.trim()).then(() => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+      });
+    });
+  });
+
+  // ── Init: restore saved state ────────────────────────────────
+  (function init() {
+    const state = loadState();
+    document.querySelectorAll('.check-item').forEach(el => {
+      if (state[el.dataset.id]) el.classList.add('done');
+    });
+    updateAll();
+  })();
+
+  // ── Highlight nav on scroll ──────────────────────────────────
+  window.addEventListener('scroll', () => {
+    const sections = ['launch','competitors','email','reddit','social','ads'];
+    let current = 'launch';
+    sections.forEach(name => {
+      const el = document.getElementById('section-' + name);
+      if (el && el.getBoundingClientRect().top < 120) current = name;
+    });
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    const names = ['launch','competitors','email','reddit','social','ads'];
+    const links = document.querySelectorAll('nav a');
+    links[names.indexOf(current)].classList.add('active');
+  });
+</script>
+</body>
+</html>

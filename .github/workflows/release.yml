@@ -1,0 +1,67 @@
+name: Create Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag (e.g. v2.0.1)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+            echo "version=${${{ github.event.inputs.version }}#v}" >> $GITHUB_OUTPUT
+          else
+            echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+            echo "version=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create GitHub Release (draft)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: SampleBetter ${{ steps.version.outputs.tag }}
+          draft: true
+          prerelease: false
+          body: |
+            ## SampleBetter ${{ steps.version.outputs.tag }}
+
+            ### Download
+
+            | Platform | File |
+            |----------|------|
+            | Windows (64-bit) | `SampleBetter_Setup_${{ steps.version.outputs.version }}.exe` |
+            | macOS | `SampleBetter_${{ steps.version.outputs.version }}.dmg` |
+
+            ### Install
+
+            **Windows:** Run the installer. No admin rights required — installs to your user folder.
+
+            **macOS:** Open the DMG and drag SampleBetter to Applications.
+
+            ### What's New
+
+            <!-- Add release notes here before publishing -->
+
+            ### System Requirements
+
+            - **Windows:** Windows 10/11 (64-bit)
+            - **macOS:** macOS 10.15 Catalina or later
+
+            ---
+            [Full Changelog](https://github.com/${{ github.repository }}/commits/${{ steps.version.outputs.tag }})

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SampleBetter — Social Assets</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal:#00D4B1; --bg:#0C0C0C; --surface:#141414;
+    --surface2:#1A1A1A; --border:rgba(255,255,255,0.08);
+    --text1:#F0F0F0; --text2:#A0A0A0; --text3:#606060;
+    --green:#22C55E;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text1); font-family:'Space Grotesk',sans-serif; padding-bottom:80px; }
+
+  header {
+    background:var(--surface); border-bottom:1px solid var(--border);
+    padding:20px 40px; display:flex; align-items:center; gap:14px;
+    position:sticky; top:0; z-index:10;
+  }
+  .logo-mark {
+    width:36px; height:36px; background:var(--teal); border-radius:7px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; font-weight:700; color:#0C0C0C;
+  }
+  .logo-name { font-weight:700; font-size:18px; }
+  .logo-sub  { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--teal); letter-spacing:.1em; }
+  .header-note { margin-left:auto; font-size:13px; color:var(--text3); }
+
+  main { max-width:1300px; margin:0 auto; padding:40px; }
+  h2 {
+    font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:var(--text3);
+    margin:40px 0 16px; padding-bottom:10px; border-bottom:1px solid var(--border);
+  }
+  h2:first-child { margin-top:0; }
+
+  .grid { display:grid; gap:20px; }
+  .grid-2 { grid-template-columns:repeat(2,1fr); }
+  .grid-3 { grid-template-columns:repeat(3,1fr); }
+  .grid-auto { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+
+  .asset-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; overflow:hidden; transition:border-color .2s;
+  }
+  .asset-card:hover { border-color:var(--teal); }
+
+  .asset-img-wrap {
+    background:var(--surface2); display:flex;
+    align-items:center; justify-content:center; overflow:hidden;
+    position:relative; cursor:pointer;
+  }
+  .asset-img-wrap img { width:100%; height:100%; object-fit:contain; display:block; }
+
+  .ratio-1-1  { aspect-ratio:1/1; }
+  .ratio-3-1  { aspect-ratio:3/1; }
+  .ratio-9-16 { aspect-ratio:9/16; max-height:420px; }
+
+  .asset-info {
+    padding:14px 16px; display:flex; align-items:center; gap:10px;
+  }
+  .asset-name { font-size:13.5px; font-weight:500; flex:1; color:var(--text1); }
+  .asset-size {
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text3);
+    flex-shrink:0;
+  }
+  .dl-btn {
+    background:transparent; border:1px solid var(--border);
+    color:var(--text2); padding:6px 14px; border-radius:6px;
+    cursor:pointer; font-size:12px; font-family:'Space Grotesk',sans-serif;
+    text-decoration:none; transition:all .15s; display:inline-block;
+    flex-shrink:0;
+  }
+  .dl-btn:hover { border-color:var(--teal); color:var(--teal); }
+
+  .tag {
+    display:inline-block; font-family:'JetBrains Mono',monospace;
+    font-size:10px; padding:2px 8px; border-radius:4px; margin-left:6px;
+  }
+  .tag-profile { background:rgba(0,212,177,.12); color:var(--teal); }
+  .tag-header  { background:rgba(255,255,255,.06); color:var(--text3); }
+  .tag-feed    { background:rgba(0,212,177,.08); color:var(--teal); }
+  .tag-story   { background:rgba(255,200,0,.08); color:#F5C518; }
+  .tag-ad      { background:rgba(239,68,68,.08); color:#EF4444; }
+
+  .usage-note {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:10px; padding:16px 20px; margin-top:40px;
+    font-size:13px; color:var(--text2); line-height:1.7;
+  }
+  .usage-note strong { color:var(--text1); }
+  .usage-note code {
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    background:rgba(255,255,255,.06); padding:1px 6px; border-radius:3px; color:var(--teal);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-mark">+</div>
+  <div>
+    <div class="logo-name">SampleBetter</div>
+    <div class="logo-sub">SOCIAL ASSETS</div>
+  </div>
+  <div class="header-note">10 assets · All platforms covered</div>
+</header>
+
+<main>
+
+  <h2>Profile Avatar</h2>
+  <div class="grid grid-2">
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-1-1">
+        <img src="01_profile_avatar.png" alt="Profile Avatar" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">Profile Avatar — Cross mark</span>
+          <span class="tag tag-profile">teal</span>
+        </div>
+        <span class="asset-size">1000×1000</span>
+        <a class="dl-btn" href="01_profile_avatar.png" download>Save</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Twitter / X</h2>
+  <div class="grid">
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-3-1">
+        <img src="02_twitter_header.png" alt="Twitter Header" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">Twitter / X Header Banner</span>
+          <span class="tag tag-header">header</span>
+        </div>
+        <span class="asset-size">1500×500</span>
+        <a class="dl-btn" href="02_twitter_header.png" download>Save</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Feed Posts — 1080×1080 (Instagram, Twitter, Facebook)</h2>
+  <div class="grid grid-3">
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-1-1">
+        <img src="03_feed_launch.png" alt="Feed: Launch" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">Launch Post</span>
+          <span class="tag tag-feed">feed</span>
+        </div>
+        <span class="asset-size">1080×1080</span>
+        <a class="dl-btn" href="03_feed_launch.png" download>Save</a>
+      </div>
+    </div>
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-1-1">
+        <img src="04_feed_windows_gap.png" alt="Feed: Windows Gap" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">Windows Gap</span>
+          <span class="tag tag-feed">feed</span>
+        </div>
+        <span class="asset-size">1080×1080</span>
+        <a class="dl-btn" href="04_feed_windows_gap.png" download>Save</a>
+      </div>
+    </div>
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-1-1">
+        <img src="05_feed_price.png" alt="Feed: Price" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">Price Post</span>
+          <span class="tag tag-feed">feed</span>
+        </div>
+        <span class="asset-size">1080×1080</span>
+        <a class="dl-btn" href="05_feed_price.png" download>Save</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Stories / Reels — 1080×1920 (Instagram, TikTok, Facebook)</h2>
+  <div class="grid grid-2">
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-9-16">
+        <img src="06_story_features.png" alt="Story: Features" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">Features Story</span>
+          <span class="tag tag-story">story</span>
+        </div>
+        <span class="asset-size">1080×1920</span>
+        <a class="dl-btn" href="06_story_features.png" download>Save</a>
+      </div>
+    </div>
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-9-16">
+        <img src="07_story_cta.png" alt="Story: CTA" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">CTA Story</span>
+          <span class="tag tag-story">story</span>
+        </div>
+        <span class="asset-size">1080×1920</span>
+        <a class="dl-btn" href="07_story_cta.png" download>Save</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Ad Creatives — Facebook & Instagram</h2>
+  <div class="grid grid-2">
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-1-1">
+        <img src="08_ad_feed.png" alt="Ad: Feed" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">Ad — Feed (Square)</span>
+          <span class="tag tag-ad">ad</span>
+        </div>
+        <span class="asset-size">1080×1080</span>
+        <a class="dl-btn" href="08_ad_feed.png" download>Save</a>
+      </div>
+    </div>
+    <div class="asset-card">
+      <div class="asset-img-wrap ratio-9-16">
+        <img src="09_ad_story.png" alt="Ad: Story" />
+      </div>
+      <div class="asset-info">
+        <div>
+          <span class="asset-name">Ad — Story / Reels</span>
+          <span class="tag tag-ad">ad</span>
+        </div>
+        <span class="asset-size">1080×1920</span>
+        <a class="dl-btn" href="09_ad_story.png" download>Save</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="usage-note">
+    <strong>Where to use each asset:</strong><br/>
+    <strong>Profile avatars</strong> — Upload to Twitter/X, Instagram, TikTok, YouTube. Use the teal version as primary; dark version as alternate.<br/>
+    <strong>Twitter/X header</strong> — Upload in Twitter Settings → Profile → Edit profile → Header photo.<br/>
+    <strong>Feed posts</strong> — Post directly to Instagram feed, Twitter/X, Facebook page.<br/>
+    <strong>Stories</strong> — Instagram Stories, TikTok, Facebook Stories. Upload as a static image or add video overlay.<br/>
+    <strong>Ad creatives</strong> — Upload in Meta Ads Manager when creating your ad campaign. <code>08_ad_feed.png</code> → Feed placement. <code>09_ad_story.png</code> → Stories/Reels placement.
+  </div>
+
+</main>
+</body>
+</html>
