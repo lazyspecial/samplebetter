@@ -35,6 +35,8 @@ jobs:
           cp -r assets _site/assets
           # Custom domain
           echo "getsamplebetter.com" > _site/CNAME
+          # Version file for auto-update checks
+          cp installer/latest_version.txt _site/latest_version.txt
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
