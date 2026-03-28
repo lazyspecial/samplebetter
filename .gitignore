@@ -35,3 +35,8 @@ logs/
 
 # Runtime data
 src/usage.json
+
+# Internal agent/ops docs (not for public repo)
+marketing/PAPERCLIP_AGENTS.md
+SKILL.md
+competitor_report_*.md
