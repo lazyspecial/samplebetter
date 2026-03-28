@@ -15,8 +15,7 @@
 #define AppPublisher "SampleBetter"
 #define AppURL       "https://getsamplebetter.com"
 #define AppExeName   "SampleBetter.exe"
-#define AppId        "{{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}"
-; NOTE: Generate a fresh GUID for AppId using Tools > Generate GUID in Inno Setup IDE
+#define AppId        "{{F0A3C8DF-B780-48F8-BBE3-A9C0AFF18291}"
 
 [Setup]
 AppId={#AppId}
